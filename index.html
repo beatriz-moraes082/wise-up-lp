@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wise Up Maceió · Turma inaugural</title>
-<meta name="description" content="Já estudou inglês e ainda trava na hora de falar? Na Wise Up a maior parte da aula é você conversando. Turma inaugural em Maceió com até 44% de desconto na mensalidade para matrículas até 31/12.">
+<meta name="description" content="Wise Up Executive em Maceió: inglês para empresários e profissionais, com a maior parte da aula falando. Sede na Av. João Davino, em Jatiúca. Turma inaugural com até 44% de desconto na mensalidade para matrículas até 31/12.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -126,6 +126,35 @@ header.hide{transform:translateY(-100%)}
   .float.f1{left:-48px}.float.f2{right:-40px}
 }
 @media (max-width:480px){.hero{padding-top:96px}.float{padding:10px 12px;font-size:13px}.float strong{font-size:20px}.float.f1{left:-30px}.float.f2{right:-26px}.stats{gap:18px;justify-content:space-between}.stats strong{font-size:26px}.offer-pill{align-items:flex-start}}
+
+.exec{margin-top:22px;font:700 14px/1.3 var(--ff);letter-spacing:.12em;text-transform:uppercase;color:var(--mg)}
+.exec+h1{margin-top:10px}
+
+/* ===== faixa de inauguração ===== */
+.inaug{background:var(--mg);color:#fff}
+.inaug-in{display:flex;align-items:center;gap:18px;padding:22px 0}
+.ib-pin{flex:none;width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.16);display:grid;place-items:center}
+.ib-pin svg{width:24px;height:24px}
+.inaug b{display:block;font-size:clamp(17px,1.8vw,21px);line-height:1.25;letter-spacing:-.01em}
+.inaug p span{display:block;font-size:15px;color:#FFD3E2;margin-top:2px}
+.ib-go{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--mg);font-weight:700;font-size:15px;text-decoration:none;border-radius:999px;padding:13px 20px;transition:transform .2s var(--ease)}
+.ib-go:hover{transform:translateY(-2px)}
+.ib-go:hover .ar{transform:translateX(3px)}
+.ib-go .ar{transition:transform .2s}
+@media (max-width:700px){.inaug-in{flex-wrap:wrap}.ib-go{margin-left:66px}}
+@media (max-width:420px){.ib-pin{width:40px;height:40px}.ib-go{margin-left:0;width:100%;justify-content:center}}
+
+/* ===== onde fica (escura) ===== */
+.local{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,5vw,72px);align-items:center}
+@media (max-width:900px){.local{grid-template-columns:1fr}}
+.addr{margin-top:28px;display:flex;gap:14px;align-items:center;padding:18px;border-radius:16px;background:var(--night-2);border:1px solid var(--night-line)}
+.addr .pin{flex:none;width:44px;height:44px;border-radius:12px;background:var(--mg);color:#fff;display:grid;place-items:center}
+.addr .pin svg{width:22px;height:22px}
+.addr b{display:block;font-size:17px}
+.addr span{font-size:14px;color:var(--night-mut)}
+#maps-btn{margin-top:20px}
+.mapbox{border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/3;background:var(--night-2);border:1px solid var(--night-line);box-shadow:0 40px 80px -40px rgba(196,2,75,.5)}
+.mapbox iframe{display:block;width:100%;height:100%;border:0}
 
 /* ===== comparação (escura) ===== */
 .race{margin-top:56px;display:grid;gap:22px;background:var(--night-2);border:1px solid var(--night-line);border-radius:var(--r-lg);padding:clamp(24px,4vw,44px)}
@@ -420,7 +449,7 @@ footer .legal{margin-top:22px;font-size:12.5px;line-height:1.55;max-width:90ch;c
 <header id="hdr">
   <div class="wrap hd">
     <a class="logo" href="#topo" aria-label="Wise Up Maceió"><img src="img/logo-wiseup-preto.png" alt="Wise Up" width="800" height="153"><small>Maceió</small></a>
-    <nav aria-label="Seções"><a href="#aulas">Como é a aula</a><a href="#metodo">Método</a><a href="#programas">Programas</a><a href="#oferta">Turma inaugural</a></nav>
+    <nav aria-label="Seções"><a href="#aulas">Como é a aula</a><a href="#metodo">Método</a><a href="#programas">Programas</a><a href="#local">Onde fica</a><a href="#oferta">Turma inaugural</a></nav>
     <a class="btn" href="#vaga" data-cta="header">Garantir minha vaga</a>
   </div>
 </header>
@@ -431,9 +460,10 @@ footer .legal{margin-top:22px;font-size:12.5px;line-height:1.55;max-width:90ch;c
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="tag rv"><i></i>Turma inaugural · aulas a partir de 14 de janeiro</span>
-      <h1 class="rv" style="--dl:.06s">Fale inglês em <em class="mark">18&nbsp;meses.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 50 4, 120 4, 197 11"/></svg></em></h1>
-      <p class="lead rv" style="--dl:.12s">Você já estudou inglês e ainda trava na hora de falar? Aqui a maior parte da aula é você conversando, desde o primeiro dia, numa turma só de adultos.</p>
+      <span class="tag rv"><i></i>Inauguração na Av. João Davino · aulas a partir de 14/01</span>
+      <p class="exec rv" style="--dl:.03s">Wise Up Executive · para empresários e profissionais</p>
+      <h1 class="rv" style="--dl:.06s">Fale inglês no trabalho em <em class="mark">18&nbsp;meses.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 50 4, 120 4, 197 11"/></svg></em></h1>
+      <p class="lead rv" style="--dl:.12s">Você já estudou inglês e ainda trava numa reunião ou numa apresentação? No Executive a maior parte da aula é você falando, numa turma só de adultos, com temas como negociação, liderança e oratória.</p>
       <div class="cta rv" style="--dl:.18s">
         <a class="btn" href="#vaga" data-cta="hero">Quero minha vaga <span class="ar">→</span></a>
         <a class="btn ghost" href="#aulas" data-cta="hero_videos">Ver como é a aula</a>
@@ -456,17 +486,26 @@ footer .legal{margin-top:22px;font-size:12.5px;line-height:1.55;max-width:90ch;c
   </div>
 </section>
 
+<!-- ===================== INAUGURAÇÃO ===================== -->
+<section class="inaug" aria-label="Inauguração da sede em Maceió">
+  <div class="wrap inaug-in">
+    <span class="ib-pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+    <p><b>Inauguração da sede presencial da Wise Up em Maceió</b><span>Av. João Davino, 708 · Jatiúca · aulas a partir de 14 de janeiro</span></p>
+    <a class="ib-go" href="#local" data-cta="faixa_mapa">Ver no mapa <span class="ar">→</span></a>
+  </div>
+</section>
+
 <!-- ===================== COMPARAÇÃO ===================== -->
 <section class="pad night glow" id="diferente">
   <div class="wrap">
     <div class="head">
       <p class="eyebrow rv">Por que demora tanto</p>
       <h2 class="rv" style="margin-top:14px">No curso tradicional, você passa <em>anos na gramática</em> antes de conversar.</h2>
-      <p class="lead rv">A Wise Up inverte a ordem: você começa falando e aprende a gramática que precisa no caminho. Por isso o curso para adultos tem 18 meses.</p>
+      <p class="lead rv">A Wise Up inverte a ordem: você começa falando e aprende a gramática que precisa no caminho. Por isso o Executive tem 18 meses.</p>
     </div>
     <div class="race rv" id="race">
       <div class="lane"><p class="nm">Curso tradicional<small>começa pela gramática, com prova todo semestre</small></p><div class="track"><div class="bar old" style="--w:100%">5 a 6 anos</div></div></div>
-      <div class="lane"><p class="nm">Wise Up<small>começa pela conversa e não para nas férias</small></p><div class="track"><div class="bar new" style="--w:27%;--dl:.5s">18 meses</div></div></div>
+      <div class="lane"><p class="nm">Wise Up Executive<small>começa pela conversa e não para nas férias</small></p><div class="track"><div class="bar new" style="--w:27%;--dl:.5s">18 meses</div></div></div>
       <div class="ticks">
         <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Sem pausa de férias</span>
         <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Turma só de adultos</span>
@@ -486,15 +525,15 @@ footer .legal{margin-top:22px;font-size:12.5px;line-height:1.55;max-width:90ch;c
       <p class="lead rv">Alunos de outras unidades da Wise Up contando como foi e apresentando os projetos deles em inglês.</p>
     </div>
     <div class="reels">
-      <button class="reel rv" data-video="media/depoimento.mp4" data-v="1" aria-label="Assistir: depoimento de aluno">
-        <img src="media/depoimento.jpg" alt="" loading="lazy">
-        <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></span>
-        <span class="tx"><span class="k">Depoimento</span><h3>"Agora eu terminei"</h3><p class="d">1 min</p></span>
-      </button>
-      <button class="reel rv" style="--dl:.06s" data-video="media/apresentacao.mp4" data-v="1" aria-label="Assistir: dia de apresentação de projeto">
+      <button class="reel rv" data-video="media/apresentacao.mp4" data-v="1" aria-label="Assistir: dia de apresentação de projeto">
         <img src="media/apresentacao.jpg" alt="" loading="lazy">
         <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></span>
         <span class="tx"><span class="k">Adultos</span><h3>Dia de apresentação</h3><p class="d">2 min</p></span>
+      </button>
+      <button class="reel rv" style="--dl:.06s" data-video="media/depoimento.mp4" data-v="1" aria-label="Assistir: depoimento de aluno">
+        <img src="media/depoimento.jpg" alt="" loading="lazy">
+        <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></span>
+        <span class="tx"><span class="k">Depoimento</span><h3>"Agora eu terminei"</h3><p class="d">1 min</p></span>
       </button>
       <button class="reel rv" style="--dl:.12s" data-video="media/teens-projeto.mp4" data-v="1" aria-label="Assistir: projeto da turma Teens">
         <img src="media/teens-projeto.jpg" alt="" loading="lazy">
@@ -584,7 +623,7 @@ footer .legal{margin-top:22px;font-size:12.5px;line-height:1.55;max-width:90ch;c
     <div class="head">
       <p class="eyebrow rv">O caminho</p>
       <h2 class="rv" style="margin-top:14px">Em quanto tempo <em>você chega lá</em></h2>
-      <p class="lead rv">O curso para adultos tem 3 etapas de 6 meses, no padrão do Quadro Europeu de Referência.</p>
+      <p class="lead rv">O Executive tem 3 etapas de 6 meses, no padrão do Quadro Europeu de Referência.</p>
     </div>
     <div class="path" id="path">
       <div class="pt"><span class="dot">A</span><strong><span data-count="6">6</span> meses</strong><span class="lv">A1 · A2</span><p>Você já se vira</p></div>
@@ -604,8 +643,8 @@ footer .legal{margin-top:22px;font-size:12.5px;line-height:1.55;max-width:90ch;c
   <div class="wrap">
     <div class="head c">
       <p class="eyebrow rv">Programas</p>
-      <h2 class="rv" style="margin-top:14px">Uma turma pra <em>cada idade</em></h2>
-      <p class="lead rv">Cada turma junta gente da mesma fase da vida.</p>
+      <h2 class="rv" style="margin-top:14px">Conheça todos os <em>nossos programas</em></h2>
+      <p class="lead rv">Além do Executive, a Wise Up Maceió tem turmas pra adolescentes de 10 a 16 anos e pra quem tem 65 anos ou mais. Cada turma junta gente da mesma fase da vida.</p>
     </div>
     <div class="progs">
       <article class="prog main rv">
@@ -634,6 +673,25 @@ footer .legal{margin-top:22px;font-size:12.5px;line-height:1.55;max-width:90ch;c
           <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Turma só com gente da mesma fase</li>
         </ul>
       </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ONDE FICA ===================== -->
+<section class="pad night glow" id="local">
+  <div class="wrap local">
+    <div>
+      <p class="eyebrow rv">Onde fica</p>
+      <h2 class="rv" style="margin-top:14px">A sede da Wise Up <em>em Maceió</em></h2>
+      <p class="lead rv">Na Av. João Davino, em Jatiúca. A escola inaugura em janeiro e a turma inaugural começa em 14 de janeiro.</p>
+      <div class="addr rv">
+        <span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+        <p><b>Av. João Davino, 708</b><span>Jatiúca, Maceió · AL</span></p>
+      </div>
+      <a class="btn rv" id="maps-btn" href="https://www.google.com/maps/place/Wise+Up+Macei%C3%B3+-+Escola+de+ingl%C3%AAs/@-9.6427762,-35.7082315,827m/data=!3m2!1e3!4b1!4m6!3m5!1s0x701451292544aeb:0x12fc092fc1ee68b9!8m2!3d-9.6427815!4d-35.7056566!16s%2Fg%2F11p7f867f4" target="_blank" rel="noopener" data-cta="abrir_maps">Abrir no Google Maps <span class="ar">→</span></a>
+    </div>
+    <div class="mapbox rv sc">
+      <iframe src="https://maps.google.com/maps?q=-9.6427815,-35.7056566&amp;z=16&amp;hl=pt-BR&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa: Wise Up Maceió, Av. João Davino, 708, Jatiúca"></iframe>
     </div>
   </div>
 </section>
@@ -781,7 +839,7 @@ footer .legal{margin-top:22px;font-size:12.5px;line-height:1.55;max-width:90ch;c
 var CONFIG = {
   whatsapp: '558291854060',
   endpointLead: '',
-  mapa: '',
+  mapa: 'https://www.google.com/maps/place/Wise+Up+Macei%C3%B3+-+Escola+de+ingl%C3%AAs/@-9.6427762,-35.7082315,827m/data=!3m2!1e3!4b1!4m6!3m5!1s0x701451292544aeb:0x12fc092fc1ee68b9!8m2!3d-9.6427815!4d-35.7056566!16s%2Fg%2F11p7f867f4',
   prazo: '2027-01-01T00:00:00-03:00'
 };
 
