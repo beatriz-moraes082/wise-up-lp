@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wise Up Maceió · Turma inaugural</title>
+<meta name="description" content="Já estudou inglês e ainda trava na hora de falar? Na Wise Up a maior parte da aula é você conversando. Turma inaugural em Maceió com até 44% de desconto na mensalidade para matrículas até 31/12.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Identidade: guia "Como funciona o método Wise Up" (Wise Up Maceió) — v4 */
+:root{
+  --white:#FFFFFF; --soft:#F5F3F4; --soft-2:#ECE8EA; --line:#E7E3E6;
+  --ink:#0B0B0D; --ink-2:#3A3A40; --mut:#6B6B73;
+  --mg:#C4024B; --mg-2:#E0457F; --mg-tint:#FAE8EF; --mg-dark:#9E013D;
+  --night:#0B0B0D; --night-2:#18181A; --night-3:#242428; --night-line:#2E2E33; --night-mut:#A9A9B1;
+  --r:20px; --r-lg:28px; --wrap:1180px;
+  --ff:'Albert Sans',system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --shadow:0 1px 2px rgba(11,11,13,.04),0 12px 32px -12px rgba(11,11,13,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--white);color:var(--ink);font:400 17px/1.6 var(--ff);-webkit-font-smoothing:antialiased}
+img,svg,video{display:block;max-width:100%}
+a{color:inherit}
+b,strong{font-weight:700}
+.wrap{width:min(var(--wrap),100% - 40px);margin-inline:auto}
+.pad{padding:clamp(76px,9vw,128px) 0}
+h1,h2,h3{line-height:1.04;letter-spacing:-.03em;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,54px)}
+h2 em,h1 em{font-style:normal;color:var(--mg)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:700 13px/1 var(--ff);letter-spacing:.14em;text-transform:uppercase;color:var(--mg)}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--mut);max-width:54ch;margin-top:16px}
+.head{max-width:740px}
+.head.c{margin-inline:auto;text-align:center}
+.head.c .lead{margin-inline:auto}
+
+/* fundos alternados */
+.soft{background:var(--soft)}
+.tint{background:var(--mg-tint)}
+.night{background:var(--night);color:#fff;position:relative;isolation:isolate;overflow:hidden}
+.night .eyebrow{color:var(--mg-2)}
+.night h2 em{color:var(--mg-2)}
+.night .lead{color:var(--night-mut)}
+.glow::before{content:"";position:absolute;z-index:-1;inset:-25% -10% auto auto;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(196,2,75,.45),transparent 65%);filter:blur(30px)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--mg);color:#fff;font:700 16px/1 var(--ff);text-decoration:none;border:0;border-radius:999px;padding:18px 28px;cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s,background .2s}
+.btn:hover{background:var(--mg-dark);transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(196,2,75,.6)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.ghost:hover{background:var(--soft);box-shadow:inset 0 0 0 1.5px var(--ink-2)}
+.btn .ar{transition:transform .2s}
+.btn:hover .ar{transform:translateX(4px)}
+:focus-visible{outline:3px solid var(--mg-2);outline-offset:3px}
+
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease) var(--dl,0s),transform .8s var(--ease) var(--dl,0s)}
+.rv.in{opacity:1;transform:none}
+.rv.sc{transform:scale(.96)}
+.rv.sc.in{transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+/* topo aparece na carga, sem depender da rolagem */
+.hero .rv{opacity:1;transform:none;transition:none;animation:up .7s var(--ease) var(--dl,0s) both}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+@media (prefers-reduced-motion:reduce){.hero .rv{animation:none}}
+
+/* ===== header ===== */
+header{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,box-shadow .3s,transform .35s var(--ease)}
+header.solid{background:rgba(255,255,255,.88);backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 1px 0 var(--line)}
+header.hide{transform:translateY(-100%)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;white-space:nowrap}
+.logo img{height:24px;width:auto}
+.logo small{font:700 11px/1 var(--ff);letter-spacing:.2em;text-transform:uppercase;color:var(--mut);padding-left:12px;border-left:1px solid var(--line)}
+.hd nav{display:flex;gap:28px;font-size:15px;font-weight:500}
+.hd nav a{text-decoration:none;color:var(--ink-2)}
+.hd nav a:hover{color:var(--mg)}
+.hd .btn{padding:12px 20px;font-size:15px;white-space:nowrap}
+@media (max-width:900px){.hd nav{display:none}}
+@media (max-width:480px){.hd{height:62px}.logo img{height:19px}.logo small{display:none}.hd .btn{padding:11px 16px;font-size:14px}}
+
+/* ===== hero ===== */
+.hero{padding:118px 0 80px;background:radial-gradient(60% 70% at 85% 30%,var(--mg-tint),transparent 70%),var(--white);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,80px);align-items:center}
+.tag{display:inline-flex;align-items:center;gap:10px;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:8px 14px 8px 10px;font-size:14px;font-weight:500;color:var(--ink-2);box-shadow:var(--shadow)}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--mg);box-shadow:0 0 0 4px var(--mg-tint);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(250,232,239,0)}}
+@media (prefers-reduced-motion:reduce){.tag i{animation:none}}
+.hero h1{font-size:clamp(46px,7vw,92px);margin-top:24px;letter-spacing:-.045em;line-height:.98}
+.mark{position:relative;display:inline-block;white-space:nowrap}
+.mark svg{position:absolute;left:-2%;bottom:-.14em;width:104%;height:.3em;overflow:visible}
+.mark path{fill:none;stroke:var(--mg);stroke-width:7;stroke-linecap:round;stroke-dasharray:400;stroke-dashoffset:400;opacity:.35;animation:draw 1.1s var(--ease) .6s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.mark path{animation:none;stroke-dashoffset:0}}
+.hero .lead{margin-top:22px;color:var(--ink-2);max-width:46ch}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.offer-pill{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-size:15px;color:var(--ink-2)}
+.offer-pill b{white-space:nowrap;background:var(--mg);color:#fff;border-radius:8px;padding:5px 9px;font-weight:800;font-size:14px}
+.stats{display:flex;gap:clamp(24px,4vw,48px);margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
+.stats strong{white-space:nowrap;display:block;font:800 clamp(28px,3vw,38px)/1 var(--ff);letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.stats span{display:block;font-size:14px;color:var(--mut);margin-top:6px;line-height:1.35}
+.stats strong span{display:inline;font-size:inherit;color:inherit;margin:0}
+
+.phone{position:relative;justify-self:center;width:min(360px,100%)}
+.phone .vid{position:relative;aspect-ratio:9/16;border-radius:32px;overflow:hidden;background:var(--soft-2);box-shadow:0 40px 80px -30px rgba(158,1,61,.45),0 0 0 8px #fff,0 0 0 9px var(--line)}
+.phone video{width:100%;height:100%;object-fit:cover}
+.phone .vid::after{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(transparent,rgba(11,11,13,.55))}
+.phone .cap{position:absolute;left:20px;right:20px;bottom:20px;z-index:1;color:#fff;font-weight:600;font-size:15px;line-height:1.35}
+.phone .cap small{display:block;font-weight:400;opacity:.85;font-size:13px}
+.float{position:absolute;z-index:2;background:#fff;border-radius:16px;padding:12px 16px;box-shadow:var(--shadow);display:flex;align-items:center;gap:12px;font-size:14px;line-height:1.25;font-weight:600;animation:bob 6s ease-in-out infinite}
+.float strong{font:800 24px/1 var(--ff);color:var(--mg);letter-spacing:-.03em}
+.float.f1{top:12%;left:-70px}
+.float.f2{bottom:18%;right:-40px;animation-delay:-3s}
+@media (max-width:1240px){.float.f2{right:-14px}.float.f1{left:-44px}}
+.float .ic{width:36px;height:36px;border-radius:50%;background:var(--mg-tint);display:grid;place-items:center;color:var(--mg)}
+.float .ic svg{width:18px;height:18px}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.float{animation:none}}
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr}
+  .phone{width:min(300px,78%);margin-top:12px}
+  .float.f1{left:-48px}.float.f2{right:-40px}
+}
+@media (max-width:480px){.hero{padding-top:96px}.float{padding:10px 12px;font-size:13px}.float strong{font-size:20px}.float.f1{left:-30px}.float.f2{right:-26px}.stats{gap:18px;justify-content:space-between}.stats strong{font-size:26px}.offer-pill{align-items:flex-start}}
+
+/* ===== comparação (escura) ===== */
+.race{margin-top:56px;display:grid;gap:22px;background:var(--night-2);border:1px solid var(--night-line);border-radius:var(--r-lg);padding:clamp(24px,4vw,44px)}
+.lane{display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:center}
+.lane .nm{font-weight:700;font-size:18px;line-height:1.2}
+.lane .nm small{display:block;font-weight:400;font-size:14px;color:var(--night-mut);margin-top:4px}
+.track{height:60px;border-radius:14px;background:var(--night-3);position:relative;overflow:hidden}
+.bar{position:absolute;inset:0 auto 0 0;border-radius:14px;display:flex;align-items:center;padding:0 20px;font-weight:800;font-size:18px;white-space:nowrap;width:0;transition:width 1.8s var(--ease) var(--dl,0s)}
+.race.in .bar{width:var(--w)}
+.bar.old{background:#3A3A40;color:#E4E4E7}
+.bar.new{background:var(--mg);color:#fff;box-shadow:0 0 40px -6px rgba(196,2,75,.7)}
+@media (prefers-reduced-motion:reduce){.bar{transition:none;width:var(--w)}}
+.ticks{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px;padding-top:24px;border-top:1px solid var(--night-line)}
+.ticks span{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:500;color:#E4E4E7;background:var(--night-3);border-radius:999px;padding:9px 14px;opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.race.in .ticks span{opacity:1;transform:none}
+.race.in .ticks span:nth-child(1){transition-delay:1.4s}.race.in .ticks span:nth-child(2){transition-delay:1.5s}.race.in .ticks span:nth-child(3){transition-delay:1.6s}.race.in .ticks span:nth-child(4){transition-delay:1.7s}
+.ticks svg{width:16px;height:16px;color:var(--mg-2)}
+@media (prefers-reduced-motion:reduce){.ticks span{opacity:1;transform:none;transition:none}}
+@media (max-width:640px){.lane{grid-template-columns:1fr;gap:10px}.track{height:52px}}
+
+/* ===== vídeos ===== */
+.reels{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:52px}
+.reel{position:relative;aspect-ratio:9/16;border-radius:var(--r);overflow:hidden;background:var(--soft-2);border:0;padding:0;cursor:pointer;text-align:left;color:#fff;font:inherit;isolation:isolate;transition:transform .35s var(--ease),box-shadow .35s}
+.reel:hover{transform:translateY(-6px);box-shadow:0 30px 50px -24px rgba(11,11,13,.45)}
+.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;z-index:-2;transition:transform .6s var(--ease)}
+.reel:hover img{transform:scale(1.04)}
+.reel::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,11,13,0) 45%,rgba(11,11,13,.82))}
+.reel .play{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;color:var(--mg);transition:transform .25s var(--ease)}
+.reel:hover .play{transform:scale(1.1)}
+.reel .play svg{width:18px;height:18px;margin-left:3px}
+.reel .tx{position:absolute;left:18px;right:18px;bottom:18px}
+.reel .k{display:inline-block;font:700 11px/1 var(--ff);letter-spacing:.14em;text-transform:uppercase;background:var(--mg);border-radius:6px;padding:6px 8px}
+.reel h3{font-size:20px;letter-spacing:-.02em;margin-top:10px;line-height:1.15}
+.reel .d{font-size:13px;opacity:.8;margin-top:4px}
+@media (max-width:960px){
+  .reels{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:4px 20px 18px;scrollbar-width:none}
+  .reels::-webkit-scrollbar{display:none}
+  .reel{flex:0 0 min(64vw,260px);scroll-snap-align:start}
+}
+
+/* ===== método (rosa claro) ===== */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,88px);align-items:center}
+@media (max-width:900px){.split{grid-template-columns:1fr}}
+.mix{margin-top:36px;display:grid;gap:16px}
+.mix>div{display:grid;grid-template-columns:84px 1fr;gap:16px;align-items:center}
+.mix strong{font:800 34px/1 var(--ff);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.mix>div:first-child strong{color:var(--mg)}
+.mix .m{display:block;height:12px;border-radius:99px;background:rgba(196,2,75,.1);overflow:hidden;position:relative}
+.mix .m i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:var(--mg);width:0;transition:width 1.3s var(--ease) var(--dl,0s)}
+.mix.in .m i{width:var(--w)}
+.mix>div:nth-child(2) .m i{background:var(--mg-2)}
+.mix>div:nth-child(3) .m i{background:#EE8DB1}
+.mix span.l{display:block;font-size:15px;color:var(--ink-2);margin-top:6px}
+@media (prefers-reduced-motion:reduce){.mix .m i{transition:none;width:var(--w)}}
+
+.vcard{position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:9/14;max-width:400px;justify-self:center;width:100%;background:var(--night);border:0;padding:0;cursor:pointer;color:#fff;text-align:left;font:inherit;isolation:isolate;box-shadow:0 40px 70px -36px rgba(11,11,13,.5)}
+.vcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s var(--ease)}
+.vcard:hover img{transform:scale(1.03)}
+.vcard::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,11,13,0) 40%,rgba(11,11,13,.85))}
+.vcard .play{position:absolute;top:50%;left:50%;translate:-50% -50%;width:76px;height:76px;border-radius:50%;background:var(--mg);display:grid;place-items:center;transition:transform .25s var(--ease);animation:ring 2.4s ease-out infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(196,2,75,.5)}100%{box-shadow:0 0 0 22px rgba(196,2,75,0)}}
+@media (prefers-reduced-motion:reduce){.vcard .play{animation:none}}
+.vcard:hover .play{transform:scale(1.08)}
+.vcard .play svg{width:26px;height:26px;margin-left:4px}
+.vcard .tx{position:absolute;left:24px;right:24px;bottom:24px}
+.vcard h3{font-size:22px}
+.vcard p{font-size:14px;opacity:.8;margin-top:4px}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:72px}
+.step{position:relative;background:var(--white);border-radius:var(--r);padding:30px 28px;box-shadow:var(--shadow);transition:transform .3s var(--ease),box-shadow .3s}
+.step:hover{transform:translateY(-4px);box-shadow:0 1px 2px rgba(11,11,13,.04),0 24px 44px -18px rgba(11,11,13,.2)}
+.step .n{display:flex;justify-content:space-between;align-items:center}
+.step .ic{width:52px;height:52px;border-radius:16px;background:var(--mg-tint);color:var(--mg);display:grid;place-items:center}
+.step .ic svg{width:24px;height:24px}
+.step .no{font:800 13px/1 var(--ff);letter-spacing:.14em;color:var(--mut)}
+.step h3{font-size:28px;margin-top:22px}
+.step strong{display:block;font-size:16px;color:var(--mg);margin-top:6px}
+.step p{font-size:15px;color:var(--mut);margin-top:8px;line-height:1.5}
+@media (max-width:860px){.steps{grid-template-columns:1fr}}
+
+/* horários */
+.sched{margin-top:18px;background:var(--white);border-radius:var(--r-lg);padding:clamp(24px,3.5vw,40px);box-shadow:var(--shadow)}
+.sched-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px}
+.sched-h h3{font-size:clamp(22px,2.4vw,28px)}
+.sched-h p{font-size:15px;color:var(--mut)}
+.opts-t{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.ot{border:1.5px solid var(--line);border-radius:18px;padding:20px;transition:border-color .25s,transform .3s var(--ease)}
+.ot:hover{border-color:var(--mg);transform:translateY(-3px)}
+.ot .lb{font:700 12px/1 var(--ff);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.week{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:14px}
+.week span{display:grid;place-items:center;height:38px;border-radius:10px;background:var(--soft);font-size:12.5px;font-weight:700;color:#A1A1AA;transition:background .4s,color .4s}
+.week span.on{background:var(--mg);color:#fff}
+.sched.rv:not(.in) .week span.on{background:var(--soft);color:#A1A1AA}
+.sched.in .ot:nth-child(2) .week span.on{transition-delay:.25s}
+.sched.in .ot:nth-child(3) .week span.on{transition-delay:.5s}
+.ot strong{display:block;font-size:19px;margin-top:16px;line-height:1.2}
+.ot p{font-size:14.5px;color:var(--mut);margin-top:4px}
+@media (max-width:860px){.opts-t{grid-template-columns:1fr}}
+
+/* soft skills */
+.skillbox{margin-top:18px;background:var(--night);color:#fff;border-radius:var(--r-lg);padding:clamp(26px,4vw,48px);display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,4vw,56px);align-items:center;position:relative;overflow:hidden;isolation:isolate}
+.skillbox::before{content:"";position:absolute;z-index:-1;left:-120px;bottom:-200px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(196,2,75,.4),transparent 65%);filter:blur(20px)}
+.skillbox h3{font-size:clamp(26px,3vw,36px)}
+.skillbox h3 em{font-style:normal;color:var(--mg-2)}
+.skillbox p{color:var(--night-mut);margin-top:12px;font-size:16px;max-width:40ch}
+.sk{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.sk div{display:flex;align-items:center;gap:14px;background:var(--night-2);border:1px solid var(--night-line);border-radius:16px;padding:16px 18px;font-weight:700;font-size:16.5px;transition:border-color .25s,transform .3s var(--ease),opacity .5s var(--ease)}
+.sk div:hover{border-color:var(--mg);transform:translateX(4px)}
+.sk div:last-child{grid-column:1/-1;background:var(--mg);border-color:var(--mg)}
+.sk svg{flex:none;width:22px;height:22px;color:var(--mg-2)}
+.sk div:last-child svg{color:#fff}
+.skillbox.rv:not(.in) .sk div{opacity:0}
+.skillbox.in .sk div:nth-child(2){transition-delay:.08s}.skillbox.in .sk div:nth-child(3){transition-delay:.16s}.skillbox.in .sk div:nth-child(4){transition-delay:.24s}.skillbox.in .sk div:nth-child(5){transition-delay:.32s}
+@media (max-width:900px){.skillbox{grid-template-columns:1fr}}
+@media (max-width:420px){.sk{grid-template-columns:1fr}.sk div:last-child{grid-column:auto}}
+
+/* ===== Cielo (escura) ===== */
+.wide{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:var(--r-lg);overflow:hidden;border:0;padding:0;cursor:pointer;background:#000;isolation:isolate;margin-top:44px}
+.wide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s var(--ease)}
+.wide:hover img{transform:scale(1.03)}
+.wide::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,11,13,.55),rgba(11,11,13,0) 60%)}
+.wide .play{position:absolute;top:50%;left:50%;translate:-50% -50%;width:88px;height:88px;border-radius:50%;background:#fff;color:var(--mg);display:grid;place-items:center;transition:transform .25s var(--ease);animation:ringw 2.4s ease-out infinite}
+@keyframes ringw{0%{box-shadow:0 0 0 0 rgba(255,255,255,.45)}100%{box-shadow:0 0 0 26px rgba(255,255,255,0)}}
+@media (prefers-reduced-motion:reduce){.wide .play{animation:none}}
+.wide:hover .play{transform:scale(1.08)}
+.wide .play svg{width:30px;height:30px;margin-left:5px}
+.wide .tx{position:absolute;left:clamp(20px,3vw,36px);bottom:clamp(20px,3vw,36px);color:#fff;text-align:left}
+.wide .tx strong{display:block;font-size:clamp(18px,2vw,24px)}
+.wide .tx span{font-size:14px;opacity:.8}
+@media (max-width:560px){.wide .play{width:64px;height:64px}.wide .play svg{width:22px;height:22px}}
+
+/* ===== jornada ===== */
+.path{display:grid;grid-template-columns:repeat(3,1fr);margin-top:56px;position:relative}
+.path::before{content:"";position:absolute;left:0;right:0;top:27px;height:4px;border-radius:4px;background:var(--soft-2)}
+.path::after{content:"";position:absolute;left:0;top:27px;height:4px;border-radius:4px;background:linear-gradient(90deg,#F2A7C3,var(--mg));width:0;transition:width 1.8s var(--ease)}
+.path.in::after{width:100%}
+@media (prefers-reduced-motion:reduce){.path::after{transition:none;width:100%}}
+.pt{position:relative;padding-right:20px}
+.pt .dot{width:58px;height:58px;border-radius:50%;background:var(--white);border:4px solid var(--soft-2);display:grid;place-items:center;font:800 15px/1 var(--ff);color:var(--mut);position:relative;z-index:1;transition:all .4s var(--ease) var(--dl,0s)}
+.path.in .dot{border-color:var(--mg);color:var(--mg)}
+.pt:last-child .dot{background:var(--mg);border-color:var(--mg);color:#fff}
+.pt strong{display:block;font:800 clamp(34px,3.8vw,48px)/1 var(--ff);letter-spacing:-.035em;margin-top:22px;font-variant-numeric:tabular-nums}
+.pt:last-child strong{color:var(--mg)}
+.pt .lv{font:700 12px/1 var(--ff);letter-spacing:.14em;color:var(--mut);margin-top:10px;display:block}
+.pt p{font-size:16px;color:var(--ink-2);margin-top:6px}
+@media (max-width:640px){
+  .path{grid-template-columns:1fr;gap:26px}
+  .path::before,.path::after{left:27px;right:auto;top:0;bottom:0;width:4px;height:auto}
+  .path::after{height:0;transition:height 1.8s var(--ease)}
+  .path.in::after{width:4px;height:100%}
+  .pt{display:grid;grid-template-columns:58px 1fr;column-gap:18px;align-items:center}
+  .pt .dot{grid-row:span 3}
+  .pt strong{margin-top:0;font-size:32px}
+  .pt .lv{margin-top:4px}
+}
+.kit{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:60px}
+.kit div{display:flex;gap:16px;align-items:center;background:var(--soft);border-radius:var(--r);padding:22px 24px}
+.kit svg{flex:none;width:28px;height:28px;color:var(--mg)}
+.kit strong{display:block;font-size:18px;line-height:1.2}
+.kit span{font-size:14px;color:var(--mut)}
+@media (max-width:860px){.kit{grid-template-columns:1fr}}
+
+/* ===== programas ===== */
+.progs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:52px}
+.prog{border-radius:var(--r-lg);padding:32px 30px;display:flex;flex-direction:column;background:var(--white);transition:transform .3s var(--ease),box-shadow .3s;box-shadow:var(--shadow)}
+.prog:hover{transform:translateY(-4px);box-shadow:0 1px 2px rgba(11,11,13,.04),0 24px 44px -18px rgba(11,11,13,.2)}
+.prog .who{font:700 12px/1 var(--ff);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.prog h3{font-size:32px;margin-top:14px}
+.prog .dur{display:flex;align-items:baseline;gap:6px;margin-top:18px}
+.prog .dur strong{font:800 48px/1 var(--ff);letter-spacing:-.04em;color:var(--mg);font-variant-numeric:tabular-nums}
+.prog .dur span{font-size:15px;color:var(--mut)}
+.prog ul{list-style:none;margin-top:20px;display:grid;gap:10px;padding-top:20px;border-top:1px solid var(--line)}
+.prog li{display:flex;gap:10px;font-size:15px;color:var(--ink-2);line-height:1.4}
+.prog li svg{flex:none;width:18px;height:18px;color:var(--mg);margin-top:1px}
+.prog.main{background:var(--night);color:#fff}
+.prog.main .who{color:var(--mg-2)}
+.prog.main .dur strong{color:#fff}
+.prog.main .dur span{color:var(--night-mut)}
+.prog.main ul{border-color:var(--night-line)}
+.prog.main li{color:#E4E4E7}
+.prog.main li svg{color:var(--mg-2)}
+@media (max-width:900px){.progs{grid-template-columns:1fr}}
+
+/* ===== oferta ===== */
+.offer{border-radius:32px;background:linear-gradient(135deg,var(--mg) 0%,#8E0137 100%);color:#fff;padding:clamp(32px,5vw,64px);display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(32px,5vw,64px);align-items:center;position:relative;overflow:hidden;isolation:isolate}
+.offer::after{content:"";position:absolute;z-index:-1;right:-120px;top:-160px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.18),transparent 65%)}
+@media (max-width:900px){.offer{grid-template-columns:1fr}}
+.offer .eyebrow{color:#FFD3E2}
+.pct{font:900 clamp(100px,15vw,180px)/.82 var(--ff);letter-spacing:-.06em;display:flex;align-items:flex-start;margin-top:18px;font-variant-numeric:tabular-nums}
+.pct small{font-size:.4em;margin-top:.1em;letter-spacing:-.02em}
+.offer .lbl{font:700 clamp(19px,2vw,24px)/1.25 var(--ff);margin-top:14px;max-width:28ch}
+.offer ul{list-style:none;margin-top:22px;display:grid;gap:10px}
+.offer li{display:flex;gap:10px;color:#FFE4EE;font-size:15.5px}
+.offer li svg{flex:none;width:18px;height:18px;margin-top:3px}
+.clock{background:#fff;color:var(--ink);border-radius:var(--r-lg);padding:28px;box-shadow:0 30px 60px -30px rgba(0,0,0,.4)}
+.clock .t{font:700 12px/1.4 var(--ff);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.cd div{background:var(--soft);border-radius:14px;padding:16px 4px 12px;text-align:center}
+.cd strong{display:block;font:800 clamp(28px,3vw,38px)/1 var(--ff);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.cd span{display:block;font-size:11px;color:var(--mut);margin-top:6px;text-transform:uppercase;letter-spacing:.1em}
+.clock .btn{width:100%;margin-top:18px}
+.clock .sub{font-size:13px;color:var(--mut);margin-top:12px;text-align:center}
+
+/* ===== form (escura) ===== */
+.form-sec{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,6vw,96px);align-items:start}
+@media (max-width:960px){.form-sec{grid-template-columns:1fr}}
+.stp{list-style:none;margin-top:32px;display:grid;gap:12px}
+.stp li{display:flex;gap:16px;align-items:center;background:var(--night-2);border-radius:16px;padding:16px 18px;border:1px solid var(--night-line)}
+.stp .n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--mg);color:#fff;display:grid;place-items:center;font:800 15px/1 var(--ff)}
+.stp b{display:block;font-size:16px}
+.stp span{font-size:14px;color:var(--night-mut)}
+.place{margin-top:24px;display:flex;gap:14px;align-items:center;padding:18px;border-radius:16px;background:var(--night-2);border:1px solid var(--night-line)}
+.place .pin{flex:none;width:44px;height:44px;border-radius:12px;background:var(--mg);color:#fff;display:grid;place-items:center}
+.place .pin svg{width:22px;height:22px}
+.place b{display:block;font-size:16px}
+.place span{font-size:14px;color:var(--night-mut)}
+.place a.map{margin-left:auto;font-size:14px;font-weight:700;color:var(--mg-2);text-decoration:none;white-space:nowrap}
+.place a.map:hover{text-decoration:underline}
+
+.fm{background:var(--white);color:var(--ink);border-radius:var(--r-lg);padding:clamp(24px,4vw,44px);box-shadow:0 40px 80px -40px rgba(196,2,75,.5)}
+.fm h3{font-size:clamp(24px,2.6vw,30px)}
+.fm .lead{margin-top:8px;font-size:16px;color:var(--mut)}
+form{margin-top:26px;display:grid;gap:18px}
+.f{display:grid;gap:7px}
+.f label,legend{font:600 15px/1.35 var(--ff);color:var(--ink)}
+.f input{font:400 17px/1 var(--ff);color:var(--ink);padding:16px;border:1.5px solid var(--line);border-radius:14px;background:var(--soft);transition:border-color .2s,background .2s;width:100%}
+.f input:focus{border-color:var(--ink);background:#fff;outline:none}
+.f .msg,fieldset .msg{display:none;font-size:13.5px;color:#B3261E}
+.f.err input{border-color:#B3261E}
+.f.err .msg,fieldset.err .msg{display:block}
+fieldset{border:0;display:grid;gap:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative;cursor:pointer}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts span{display:inline-block;padding:11px 16px;border:1.5px solid var(--line);border-radius:999px;font-size:15px;line-height:1.2;transition:all .15s;background:var(--white)}
+.opts label:hover span{border-color:var(--ink-2)}
+.opts input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.opts label:focus-within span{outline:3px solid var(--mg-2);outline-offset:2px}
+.chk{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--mut);cursor:pointer;line-height:1.45}
+.chk input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--mg)}
+.chk.err{color:#B3261E}
+form .btn{width:100%;padding:20px}
+form .btn[disabled]{opacity:.6;pointer-events:none}
+.okbox{display:none;text-align:center;padding:40px 10px}
+.okbox.show{display:block}
+.okbox svg{width:64px;height:64px;margin:0 auto}
+.okbox h3{margin-top:20px}
+.okbox p{color:var(--mut);margin-top:10px}
+.okbox .btn{margin-top:24px;background:#25D366}
+
+/* ===== footer ===== */
+footer{background:var(--night);color:var(--night-mut);border-top:1px solid var(--night-line);padding:44px 0 120px;font-size:14px}
+.ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
+.ft a{text-decoration:none}
+.ft a:hover{color:#fff}
+.ft .logo small{border-color:var(--night-line);color:var(--night-mut)}
+footer .legal{margin-top:22px;font-size:12.5px;line-height:1.55;max-width:90ch;color:#7C7C84}
+
+/* ===== barra fixa ===== */
+.sbar{position:fixed;left:50%;bottom:16px;z-index:15;translate:-50% 0;width:min(640px,calc(100% - 24px));padding:10px 10px 10px 22px;margin-bottom:env(safe-area-inset-bottom);background:rgba(11,11,13,.9);backdrop-filter:blur(14px);border:1px solid var(--night-line);border-radius:999px;box-shadow:0 20px 40px -20px rgba(11,11,13,.5);display:flex;align-items:center;justify-content:space-between;gap:16px;transform:translateY(140%);transition:transform .45s var(--ease)}
+.sbar.show{transform:none}
+.sbar p{font-size:14.5px;color:#D4D4D8}
+.sbar p b{color:var(--mg-2)}
+.sbar .btn{padding:13px 20px;font-size:15px}
+@media (max-width:560px){.sbar{padding:8px}.sbar p{display:none}.sbar .btn{width:100%}}
+
+/* ===== modal de vídeo + pop-up ===== */
+.ovl{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:20px;background:rgba(11,11,13,.72);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.ovl.show{opacity:1;visibility:visible}
+.ovl .xb{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:26px;line-height:1;cursor:pointer;z-index:2}
+.ovl .xb:hover{background:rgba(255,255,255,.28)}
+.vbox{transform:scale(.96);transition:transform .35s var(--ease)}
+.ovl.show .vbox{transform:none}
+.vbox video{max-height:86vh;max-width:min(92vw,1100px);border-radius:20px;background:#000}
+.vbox.v video{max-width:min(92vw,460px)}
+
+.pop .in{position:relative;width:min(440px,100%);background:var(--night);color:#fff;border:1px solid var(--night-line);border-radius:28px;padding:42px 32px 30px;text-align:center;transform:translateY(16px) scale(.97);transition:transform .4s var(--ease);overflow:hidden;isolation:isolate}
+.pop .in::before{content:"";position:absolute;z-index:-1;inset:-55% -25% auto;height:95%;background:radial-gradient(circle,rgba(196,2,75,.55),transparent 65%);filter:blur(10px)}
+.pop.show .in{transform:none}
+.pop .eyebrow{color:var(--mg-2)}
+.pop .pct{justify-content:center;font-size:clamp(88px,22vw,124px);margin-top:12px}
+.pop .pct small{color:var(--mg-2)}
+.pop h3{font-size:24px;margin-top:12px}
+.pop p{color:var(--night-mut);margin-top:8px;font-size:15.5px}
+.pop .btn{margin-top:24px;width:100%}
+.pop .no{display:inline-block;margin-top:14px;background:none;border:0;color:var(--night-mut);font:500 14px var(--ff);text-decoration:underline;cursor:pointer}
+.pop .no:hover{color:#fff}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap hd">
+    <a class="logo" href="#topo" aria-label="Wise Up Maceió"><img src="img/logo-wiseup-preto.png" alt="Wise Up" width="800" height="153"><small>Maceió</small></a>
+    <nav aria-label="Seções"><a href="#aulas">Como é a aula</a><a href="#metodo">Método</a><a href="#programas">Programas</a><a href="#oferta">Turma inaugural</a></nav>
+    <a class="btn" href="#vaga" data-cta="header">Garantir minha vaga</a>
+  </div>
+</header>
+
+<main id="topo">
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="tag rv"><i></i>Turma inaugural · aulas a partir de 14 de janeiro</span>
+      <h1 class="rv" style="--dl:.06s">Fale inglês em <em class="mark">18&nbsp;meses.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 50 4, 120 4, 197 11"/></svg></em></h1>
+      <p class="lead rv" style="--dl:.12s">Você já estudou inglês e ainda trava na hora de falar? Aqui a maior parte da aula é você conversando, desde o primeiro dia, numa turma só de adultos.</p>
+      <div class="cta rv" style="--dl:.18s">
+        <a class="btn" href="#vaga" data-cta="hero">Quero minha vaga <span class="ar">→</span></a>
+        <a class="btn ghost" href="#aulas" data-cta="hero_videos">Ver como é a aula</a>
+      </div>
+      <p class="offer-pill rv" style="--dl:.22s"><b>até 44% off</b> na mensalidade se você se matricular até 31/12</p>
+      <div class="stats rv" style="--dl:.26s">
+        <div><strong><span data-count="18">18</span> meses</strong><span>do zero à fluência</span></div>
+        <div><strong><span data-count="70">70</span>%</strong><span>da aula você fala</span></div>
+        <div><strong><span data-count="420">420</span></strong><span>escolas no Brasil</span></div>
+      </div>
+    </div>
+    <div class="phone rv" style="--dl:.15s">
+      <div class="vid">
+        <video id="hero-v" src="media/hero.mp4" poster="media/hero.jpg" autoplay muted loop playsinline preload="auto" aria-label="Alunos da rede Wise Up apresentando projetos em inglês"></video>
+        <p class="cap">Dia de apresentação de projeto<small>Alunos da rede Wise Up</small></p>
+      </div>
+      <div class="float f1"><strong>70%</strong>da aula<br>falando</div>
+      <div class="float f2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18M4 4v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V4M12 15v3M8 21l4-3 4 3"/></svg></span>Projeto em<br>vez de prova</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== COMPARAÇÃO ===================== -->
+<section class="pad night glow" id="diferente">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow rv">Por que demora tanto</p>
+      <h2 class="rv" style="margin-top:14px">No curso tradicional, você passa <em>anos na gramática</em> antes de conversar.</h2>
+      <p class="lead rv">A Wise Up inverte a ordem: você começa falando e aprende a gramática que precisa no caminho. Por isso o curso para adultos tem 18 meses.</p>
+    </div>
+    <div class="race rv" id="race">
+      <div class="lane"><p class="nm">Curso tradicional<small>começa pela gramática, com prova todo semestre</small></p><div class="track"><div class="bar old" style="--w:100%">5 a 6 anos</div></div></div>
+      <div class="lane"><p class="nm">Wise Up<small>começa pela conversa e não para nas férias</small></p><div class="track"><div class="bar new" style="--w:27%;--dl:.5s">18 meses</div></div></div>
+      <div class="ticks">
+        <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Sem pausa de férias</span>
+        <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Turma só de adultos</span>
+        <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Aula toda em inglês</span>
+        <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Projeto em vez de prova</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== VÍDEOS ===================== -->
+<section class="pad" id="aulas">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow rv">Por dentro da aula</p>
+      <h2 class="rv" style="margin-top:14px">Dá uma olhada em <em>como é a aula</em></h2>
+      <p class="lead rv">Alunos de outras unidades da Wise Up contando como foi e apresentando os projetos deles em inglês.</p>
+    </div>
+    <div class="reels">
+      <button class="reel rv" data-video="media/depoimento.mp4" data-v="1" aria-label="Assistir: depoimento de aluno">
+        <img src="media/depoimento.jpg" alt="" loading="lazy">
+        <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></span>
+        <span class="tx"><span class="k">Depoimento</span><h3>"Agora eu terminei"</h3><p class="d">1 min</p></span>
+      </button>
+      <button class="reel rv" style="--dl:.06s" data-video="media/apresentacao.mp4" data-v="1" aria-label="Assistir: dia de apresentação de projeto">
+        <img src="media/apresentacao.jpg" alt="" loading="lazy">
+        <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></span>
+        <span class="tx"><span class="k">Adultos</span><h3>Dia de apresentação</h3><p class="d">2 min</p></span>
+      </button>
+      <button class="reel rv" style="--dl:.12s" data-video="media/teens-projeto.mp4" data-v="1" aria-label="Assistir: projeto da turma Teens">
+        <img src="media/teens-projeto.jpg" alt="" loading="lazy">
+        <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></span>
+        <span class="tx"><span class="k">Teens</span><h3>O projeto da Laura, 14 anos</h3><p class="d">40 s</p></span>
+      </button>
+      <button class="reel rv" style="--dl:.18s" data-video="media/hero.mp4" data-v="1" aria-label="Assistir: alunos apresentando projetos">
+        <img src="media/hero.jpg" alt="" loading="lazy">
+        <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></span>
+        <span class="tx"><span class="k">Projetos</span><h3>Um projeto a cada 2 meses</h3><p class="d">15 s</p></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MÉTODO ===================== -->
+<section class="pad tint" id="metodo">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <p class="eyebrow rv">O método</p>
+        <h2 class="rv" style="margin-top:14px">Um intercâmbio <em>sem sair de Maceió</em></h2>
+        <p class="lead rv" style="color:var(--ink-2)">Você aprendeu português ouvindo e falando, e só depois foi estudar gramática. Na Wise Up a ordem é a mesma.</p>
+        <div class="mix rv" id="mix">
+          <div><strong><span data-count="70">70</span>%</strong><p><span class="m"><i style="--w:70%"></i></span><span class="l">do tempo de aula você está falando</span></p></div>
+          <div><strong><span data-count="20">20</span>%</strong><p><span class="m"><i style="--w:20%;--dl:.15s"></i></span><span class="l">lendo e escrevendo</span></p></div>
+          <div><strong><span data-count="10">10</span>%</strong><p><span class="m"><i style="--w:10%;--dl:.3s"></i></span><span class="l">gramática, só a que você vai usar</span></p></div>
+        </div>
+      </div>
+      <button class="vcard rv sc" data-video="media/metodo.mp4" data-v="1" aria-label="Assistir: como funciona o método Wise Up">
+        <img src="media/metodo.jpg" alt="" loading="lazy">
+        <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></span>
+        <span class="tx"><h3>Como funciona o método</h3><p>Vídeo de menos de 2 minutos</p></span>
+      </button>
+    </div>
+
+    <div class="steps">
+      <div class="step rv"><div class="n"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg></span><span class="no">01</span></div><h3>Prepare</h3><strong>30 minutos por dia</strong><p>Na plataforma online, antes da aula, na hora que for melhor pra você.</p></div>
+      <div class="step rv" style="--dl:.08s"><div class="n"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><span class="no">02</span></div><h3>Fale</h3><strong>2 aulas de 1h30 por semana</strong><p>Tudo em inglês, numa turma só de adultos.</p></div>
+      <div class="step rv" style="--dl:.16s"><div class="n"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18M4 4v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V4M12 15v3M8 21l4-3 4 3"/></svg></span><span class="no">03</span></div><h3>Apresente</h3><strong>A cada 2 meses</strong><p>Em vez de prova, você apresenta um projeto em inglês pra turma.</p></div>
+    </div>
+
+    <div class="sched rv">
+      <div class="sched-h"><h3>Escolha o horário que cabe na sua semana</h3><p>Turmas das 7h às 22h</p></div>
+      <div class="opts-t">
+        <div class="ot"><p class="lb">Opção 1</p><div class="week" aria-hidden="true"><span class="on">Seg</span><span>Ter</span><span class="on">Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span></div><strong>Segunda e quarta</strong><p>1h30 por aula, das 7h às 22h</p></div>
+        <div class="ot"><p class="lb">Opção 2</p><div class="week" aria-hidden="true"><span>Seg</span><span class="on">Ter</span><span>Qua</span><span class="on">Qui</span><span>Sex</span><span>Sáb</span></div><strong>Terça e quinta</strong><p>1h30 por aula, das 7h às 22h</p></div>
+        <div class="ot"><p class="lb">Opção 3</p><div class="week" aria-hidden="true"><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span class="on">Sáb</span></div><strong>Sábado</strong><p>3 horas de aula, de manhã ou à tarde</p></div>
+      </div>
+    </div>
+
+    <div class="skillbox rv">
+      <div>
+        <h3>Os temas das aulas são <em>soft skills</em></h3>
+        <p>Enquanto pratica o inglês, você trabalha habilidades que servem na vida pessoal e no trabalho.</p>
+      </div>
+      <div class="sk">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg>Oratória</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 17l2 2a1 1 0 0 0 1.4 0l5.6-5.6a1 1 0 0 0 0-1.4L15 7M3 11l5-5 3 3M14 6l-3 3a1.4 1.4 0 0 0 2 2l2-2M3 11l6 6"/></svg>Negociação</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4M4 4h13l-2 4 2 4H4"/></svg>Liderança</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6.5 6.5 0 0 1 3.5 6"/></svg>Trabalho em equipe</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>Gestão de tempo</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CESAR CIELO ===================== -->
+<section class="pad night glow" id="cielo">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow rv">Cesar Cielo</p>
+      <h2 class="rv" style="margin-top:14px">O recado de um <em>recordista olímpico</em></h2>
+      <p class="lead rv">Em um minuto, o Cesar Cielo fala sobre inglês e mercado de trabalho.</p>
+    </div>
+    <button class="wide rv sc" data-video="media/cielo.mp4" aria-label="Assistir: Cesar Cielo fala sobre inglês">
+      <img src="media/cielo.jpg" alt="" loading="lazy">
+      <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></span>
+      <span class="tx"><strong>Cesar Cielo</strong><span>Recordista olímpico de natação · 1 min</span></span>
+    </button>
+  </div>
+</section>
+
+<!-- ===================== JORNADA ===================== -->
+<section class="pad" id="jornada">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow rv">O caminho</p>
+      <h2 class="rv" style="margin-top:14px">Em quanto tempo <em>você chega lá</em></h2>
+      <p class="lead rv">O curso para adultos tem 3 etapas de 6 meses, no padrão do Quadro Europeu de Referência.</p>
+    </div>
+    <div class="path" id="path">
+      <div class="pt"><span class="dot">A</span><strong><span data-count="6">6</span> meses</strong><span class="lv">A1 · A2</span><p>Você já se vira</p></div>
+      <div class="pt" style="--dl:.5s"><span class="dot">B</span><strong><span data-count="12">12</span> meses</strong><span class="lv">B1 · B2</span><p>Avançado</p></div>
+      <div class="pt" style="--dl:1s"><span class="dot">C</span><strong><span data-count="18">18</span> meses</strong><span class="lv">C1 · C2</span><p>Fluente</p></div>
+    </div>
+    <div class="kit">
+      <div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3 5v14c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5zM12 6.5v14"/></svg><p><strong>6 livros</strong><span>material próprio da Wise Up</span></p></div>
+      <div class="rv" style="--dl:.06s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M3 9l2.5-5 15 3-1 2M8 4.6l2 3.6M13 5.6l2 3.4"/></svg><p><strong>36 documentários</strong><span>gravados nos EUA com empreendedores</span></p></div>
+      <div class="rv" style="--dl:.12s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><p><strong>Plataforma 24h</strong><span>acesso pra vida toda</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROGRAMAS ===================== -->
+<section class="pad soft" id="programas">
+  <div class="wrap">
+    <div class="head c">
+      <p class="eyebrow rv">Programas</p>
+      <h2 class="rv" style="margin-top:14px">Uma turma pra <em>cada idade</em></h2>
+      <p class="lead rv">Cada turma junta gente da mesma fase da vida.</p>
+    </div>
+    <div class="progs">
+      <article class="prog main rv">
+        <p class="who">Adultos</p><h3>Executive</h3>
+        <p class="dur"><strong data-count="18">18</strong><span>meses</span></p>
+        <ul>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Pra quem precisa do inglês no trabalho</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>2 aulas de 1h30 por semana</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Turma só de adultos</li>
+        </ul>
+      </article>
+      <article class="prog rv" style="--dl:.08s">
+        <p class="who">10 a 16 anos</p><h3>Teens</h3>
+        <p class="dur"><strong data-count="42">42</strong><span>meses</span></p>
+        <ul>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Metade do tempo de um curso tradicional</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>2 aulas de 1h15 por semana</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Turmas de até 12 alunos</li>
+        </ul>
+      </article>
+      <article class="prog rv" style="--dl:.16s">
+        <p class="who">65 anos ou mais</p><h3>Silver</h3>
+        <p class="dur"><strong data-count="36">36</strong><span>meses</span></p>
+        <ul>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Ritmo mais tranquilo</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Turma só com gente da mesma fase</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== OFERTA ===================== -->
+<section class="pad" id="oferta">
+  <div class="wrap">
+    <div class="offer rv sc">
+      <div>
+        <p class="eyebrow">Turma inaugural · Wise Up Maceió</p>
+        <div class="pct"><span data-count="44">44</span><small>%</small></div>
+        <p class="lbl">de desconto na mensalidade se você garantir a vaga até 31 de dezembro.</p>
+        <ul>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>A matrícula também sai com desconto</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Em janeiro a tabela da rede sobe</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>As aulas começam em 14 de janeiro</li>
+        </ul>
+      </div>
+      <div class="clock" id="clock">
+        <p class="t" id="clock-t">A condição acaba em</p>
+        <div class="cd" aria-live="off">
+          <div><strong id="cd-d">--</strong><span>dias</span></div>
+          <div><strong id="cd-h">--</strong><span>horas</span></div>
+          <div><strong id="cd-m">--</strong><span>min</span></div>
+          <div><strong id="cd-s">--</strong><span>seg</span></div>
+        </div>
+        <a class="btn" href="#vaga" data-cta="oferta">Quero esse desconto <span class="ar">→</span></a>
+        <p class="sub">O desconto máximo vale pra pagamento até o dia 5. Os valores a gente passa na conversa pelo WhatsApp.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FORM ===================== -->
+<section class="pad night glow" id="vaga">
+  <div class="wrap form-sec">
+    <div>
+      <p class="eyebrow rv">O próximo passo</p>
+      <h2 class="rv" style="margin-top:14px">Começa com uma <em>conversa</em></h2>
+      <p class="lead rv">Um consultor explica o método, entende o que você precisa e avalia com você se o curso faz sentido. Depois disso, você decide.</p>
+      <ol class="stp rv">
+        <li><span class="n">1</span><p><b>Preencha o formulário</b><span>Leva menos de 1 minuto</span></p></li>
+        <li><span class="n">2</span><p><b>A gente te chama no WhatsApp</b><span>Pra marcar sua entrevista de avaliação</span></p></li>
+        <li><span class="n">3</span><p><b>Você conhece a condição da turma inaugural</b><span>Valores e horários ficam pra conversa</span></p></li>
+      </ol>
+      <div class="place rv">
+        <span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+        <p><b>Av. João Davino, 708</b><span>Jatiúca, Maceió · abre em 14/01</span></p>
+        <a class="map" id="map-link" href="#" target="_blank" rel="noopener" hidden>Ver no mapa →</a>
+      </div>
+    </div>
+
+    <div class="fm rv" style="--dl:.1s">
+      <h3>Garanta sua vaga na turma inaugural</h3>
+      <p class="lead">A equipe da Wise Up Maceió te chama no WhatsApp.</p>
+
+      <form id="form" novalidate>
+        <div class="f"><label for="nome">Seu nome</label><input type="text" id="nome" name="nome" autocomplete="name" required><span class="msg">Digite seu nome.</span></div>
+        <div class="f"><label for="whats">WhatsApp</label><input type="tel" id="whats" name="whatsapp" autocomplete="tel" inputmode="tel" placeholder="(82) 90000-0000" required><span class="msg">Digite um WhatsApp com DDD.</span></div>
+        <div class="f"><label for="email">E-mail</label><input type="email" id="email" name="email" autocomplete="email" required><span class="msg">Digite um e-mail válido.</span></div>
+
+        <fieldset data-req>
+          <legend>O curso é pra quem?</legend>
+          <div class="opts">
+            <label><input type="radio" name="programa" value="Para mim (adulto)"><span>Pra mim</span></label>
+            <label><input type="radio" name="programa" value="Para meu filho(a) de 10 a 16 anos"><span>Meu filho(a), 10 a 16 anos</span></label>
+            <label><input type="radio" name="programa" value="Para mim, tenho 65 anos ou mais"><span>Pra mim, tenho 65+</span></label>
+          </div>
+          <span class="msg">Escolha uma opção.</span>
+        </fieldset>
+        <fieldset data-req>
+          <legend>Onde você mais precisa do inglês?</legend>
+          <div class="opts">
+            <label><input type="radio" name="objetivo" value="Trabalho e carreira"><span>No trabalho</span></label>
+            <label><input type="radio" name="objetivo" value="Viagens"><span>Em viagens</span></label>
+            <label><input type="radio" name="objetivo" value="Estudos"><span>Nos estudos</span></label>
+            <label><input type="radio" name="objetivo" value="Desenvolvimento pessoal"><span>É pra mim mesmo</span></label>
+          </div>
+          <span class="msg">Escolha uma opção.</span>
+        </fieldset>
+        <fieldset data-req>
+          <legend>Quando você quer começar?</legend>
+          <div class="opts">
+            <label><input type="radio" name="momento" value="Na turma inaugural (janeiro)"><span>Na turma inaugural</span></label>
+            <label><input type="radio" name="momento" value="Nos próximos meses"><span>Nos próximos meses</span></label>
+            <label><input type="radio" name="momento" value="Ainda estou pesquisando"><span>Ainda estou pesquisando</span></label>
+          </div>
+          <span class="msg">Escolha uma opção.</span>
+        </fieldset>
+
+        <label class="chk" id="chk-wrap"><input type="checkbox" id="lgpd" name="lgpd"> <span>Autorizo a equipe da Wise Up Maceió a falar comigo pelo WhatsApp e por e-mail sobre o curso.</span></label>
+
+        <button class="btn" type="submit">Quero minha vaga <span class="ar">→</span></button>
+      </form>
+
+      <div class="okbox" id="ok" role="status" aria-live="polite">
+        <svg viewBox="0 0 64 64" fill="none" stroke="#C4024B" stroke-width="2.5" aria-hidden="true"><circle cx="32" cy="32" r="28"/><path d="M20 33l8 8 16-17"/></svg>
+        <h3>Recebemos seus dados!</h3>
+        <p>A equipe da Wise Up Maceió vai te chamar no WhatsApp pra marcar a entrevista.</p>
+        <a class="btn" id="ok-wa" href="#" target="_blank" rel="noopener" hidden>Falar agora no WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <a class="logo" href="#topo"><img src="img/logo-wiseup-branco.png" alt="Wise Up" width="800" height="153" style="height:20px" loading="lazy"><small>Maceió</small></a>
+      <span>Av. João Davino, 708, Jatiúca, Maceió · <a href="https://wa.me/558291854060" target="_blank" rel="noopener" data-cta="rodape_whats">WhatsApp (82) 9185-4060</a> · <a href="https://www.instagram.com/wiseupmaceio/" target="_blank" rel="noopener">@wiseupmaceio</a></span>
+    </div>
+    <p class="legal">Unidade franqueada Wise Up. Vídeos de alunos e projetos de outras unidades da rede Wise Up. Condição da turma inaugural válida para matrículas feitas até 31/12/2026. O percentual de desconto é calculado sobre o valor de tabela da mensalidade, com pagamento até o dia 5 de cada mês. Material didático vendido à parte. Valores e condições apresentados no atendimento e sujeitos a alteração.</p>
+  </div>
+</footer>
+
+<div class="sbar" id="sbar"><p>Turma inaugural: <b>até 44% off</b> até 31/12</p><a class="btn" href="#vaga" data-cta="barra">Garantir minha vaga</a></div>
+
+<!-- Modal de vídeo -->
+<div class="ovl" id="vmodal" role="dialog" aria-modal="true" aria-label="Vídeo" aria-hidden="true">
+  <button class="xb" id="v-x" aria-label="Fechar vídeo">×</button>
+  <div class="vbox" id="vbox"></div>
+</div>
+
+<!-- Pop-up da oferta: uma vez por visita, ao chegar no método -->
+<div class="ovl pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="pop-h" aria-hidden="true">
+  <div class="in">
+    <button class="xb" id="pop-x" aria-label="Fechar">×</button>
+    <p class="eyebrow">Turma inaugural</p>
+    <div class="pct">44<small>%</small></div>
+    <h3 id="pop-h">de desconto na mensalidade</h3>
+    <p>Pra quem se matricular até 31 de dezembro. Em janeiro a tabela da rede sobe.</p>
+    <a class="btn" href="#vaga" id="pop-go" data-cta="popup">Quero esse desconto <span class="ar">→</span></a>
+    <button class="no" id="pop-no">Agora não</button>
+  </div>
+</div>
+
+<script>
+/* ===================== CONFIG =====================
+   whatsapp: número da escola com DDI e DDD, só dígitos. Vazio = sem botão no sucesso.
+   endpointLead: URL de entrada do CRM. Vazio = formulário só valida e dispara o evento.
+   mapa: link do Google Maps da escola. Vazio = sem botão "Ver no mapa".
+   prazo: fim da condição da turma inaugural (horário de Maceió, UTC-3). */
+var CONFIG = {
+  whatsapp: '558291854060',
+  endpointLead: '',
+  mapa: '',
+  prazo: '2027-01-01T00:00:00-03:00'
+};
+
+var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+window.dataLayer = window.dataLayer || [];
+
+if (CONFIG.mapa){ var ml = document.getElementById('map-link'); ml.href = CONFIG.mapa; ml.hidden = false; }
+
+/* ===== Vídeo do topo: respeita "reduzir movimento" ===== */
+var hv = document.getElementById('hero-v');
+if (reduce){ hv.removeAttribute('autoplay'); hv.pause(); }
+
+/* ===== Header, barra fixa ===== */
+var hdr = document.getElementById('hdr'), sbar = document.getElementById('sbar'), vaga = document.getElementById('vaga');
+var lastY = 0;
+function onScroll(){
+  var y = window.scrollY, vh = window.innerHeight;
+  hdr.classList.toggle('solid', y > 30);
+  hdr.classList.toggle('hide', y > 500 && y > lastY + 2);
+  if (y < lastY - 2) hdr.classList.remove('hide');
+  var r = vaga.getBoundingClientRect();
+  sbar.classList.toggle('show', y > vh * .9 && !(r.top < vh * .85 && r.bottom > 0));
+  lastY = y;
+}
+window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+/* ===== Números contando (o valor final já está no HTML) ===== */
+function contar(el){
+  if (reduce || el.dataset.done) return; el.dataset.done = 1;
+  var alvo = +el.dataset.count, t0 = null, dur = 1200 + Math.min(alvo, 400);
+  function passo(t){
+    if (!t0) t0 = t;
+    var p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(alvo * e);
+    if (p < 1) requestAnimationFrame(passo);
+  }
+  requestAnimationFrame(passo);
+}
+
+/* ===== Reveal ===== */
+var io = new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    e.target.querySelectorAll('[data-count]').forEach(contar);
+    if (e.target.dataset.count) contar(e.target);
+    io.unobserve(e.target);
+  });
+}, {threshold:.15, rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('main section:not(.hero) .rv, #path, #race, #mix').forEach(function(el){ io.observe(el); });
+setTimeout(function(){ document.querySelectorAll('.hero [data-count]').forEach(contar); }, 300);
+
+/* ===== Modal de vídeo ===== */
+(function(){
+  var m = document.getElementById('vmodal'), box = document.getElementById('vbox'), last;
+  function abrir(src, vertical, label){
+    last = document.activeElement;
+    box.className = 'vbox' + (vertical ? ' v' : '');
+    box.innerHTML = '<video src="' + src + '" controls autoplay playsinline></video>';
+    m.classList.add('show'); m.setAttribute('aria-hidden','false');
+    if (hv && !hv.paused) hv.pause();
+    document.getElementById('v-x').focus();
+    window.dataLayer.push({event:'video_play', video:label});
+  }
+  function fechar(){
+    box.innerHTML = ''; m.classList.remove('show'); m.setAttribute('aria-hidden','true');
+    if (hv && !reduce) hv.play().catch(function(){});
+    if (last && last.focus) last.focus();
+  }
+  document.querySelectorAll('[data-video]').forEach(function(b){
+    b.addEventListener('click', function(){ abrir(b.dataset.video, !!b.dataset.v, b.getAttribute('aria-label')); });
+  });
+  document.getElementById('v-x').onclick = fechar;
+  m.addEventListener('click', function(e){ if (e.target === m) fechar(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && m.classList.contains('show')) fechar(); });
+})();
+
+/* ===== Contagem regressiva ===== */
+var fim = new Date(CONFIG.prazo).getTime();
+function pad(n){ return (n < 10 ? '0' : '') + n; }
+function tick(){
+  var d = fim - Date.now();
+  if (d <= 0){
+    // Passou de 31/12: some o relógio (trocar a copy da oferta em 01/01)
+    document.getElementById('clock-t').textContent = 'Condição da turma inaugural encerrada';
+    document.querySelector('.cd').style.display = 'none';
+    return;
+  }
+  var s = Math.floor(d / 1000);
+  document.getElementById('cd-d').textContent = Math.floor(s / 86400);
+  document.getElementById('cd-h').textContent = pad(Math.floor(s % 86400 / 3600));
+  document.getElementById('cd-m').textContent = pad(Math.floor(s % 3600 / 60));
+  document.getElementById('cd-s').textContent = pad(s % 60);
+  setTimeout(tick, 1000);
+}
+tick();
+
+/* ===== Pop-up: uma vez por visita, ao chegar no método ===== */
+(function(){
+  var pop = document.getElementById('pop'), alvo = document.getElementById('metodo'), last;
+  var visto = false; try { visto = sessionStorage.getItem('wu_pop') === '1'; } catch(e){}
+  if (visto || Date.now() >= fim) return;
+  function abrir(){
+    if (visto || document.getElementById('vmodal').classList.contains('show')) return; visto = true;
+    try { sessionStorage.setItem('wu_pop','1'); } catch(e){}
+    last = document.activeElement;
+    pop.classList.add('show'); pop.setAttribute('aria-hidden','false');
+    document.getElementById('pop-go').focus();
+    window.dataLayer.push({event:'popup_oferta_aberto'});
+  }
+  function fechar(){
+    pop.classList.remove('show'); pop.setAttribute('aria-hidden','true');
+    if (last && last.focus) last.focus();
+  }
+  var po = new IntersectionObserver(function(es){
+    if (es[0].isIntersecting){ setTimeout(abrir, 1500); po.disconnect(); }
+  }, {threshold:.2});
+  po.observe(alvo);
+  document.getElementById('pop-x').onclick = fechar;
+  document.getElementById('pop-no').onclick = fechar;
+  document.getElementById('pop-go').addEventListener('click', fechar);
+  pop.addEventListener('click', function(e){ if (e.target === pop) fechar(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && pop.classList.contains('show')) fechar(); });
+})();
+
+/* ===== Cliques nos CTAs ===== */
+document.querySelectorAll('[data-cta]').forEach(function(a){
+  a.addEventListener('click', function(){ window.dataLayer.push({event:'cta_click', cta:a.dataset.cta}); });
+});
+
+/* ===== Formulário ===== */
+(function(){
+  var form = document.getElementById('form'), whats = document.getElementById('whats');
+  whats.addEventListener('input', function(){
+    var d = whats.value.replace(/\D/g,'').slice(0,11), o = '';
+    if (d.length > 0) o = '(' + d.slice(0,2);
+    if (d.length >= 3) o += ') ' + d.slice(2, d.length > 10 ? 7 : 6);
+    if (d.length >= 7) o += '-' + d.slice(d.length > 10 ? 7 : 6);
+    whats.value = o;
+  });
+  function utm(){
+    var p = new URLSearchParams(location.search), o = {};
+    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'].forEach(function(k){ if (p.get(k)) o[k] = p.get(k); });
+    return o;
+  }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var ok = true, first = null;
+    function bad(el){ ok = false; if (!first) first = el; }
+    var nome = document.getElementById('nome'), email = document.getElementById('email');
+    [[nome, nome.value.trim().length >= 2],
+     [whats, whats.value.replace(/\D/g,'').length >= 10],
+     [email, /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim())]
+    ].forEach(function(c){ c[0].parentNode.classList.toggle('err', !c[1]); if (!c[1]) bad(c[0]); });
+    form.querySelectorAll('fieldset[data-req]').forEach(function(fs){
+      var on = fs.querySelector('input:checked'); fs.classList.toggle('err', !on); if (!on) bad(fs.querySelector('input'));
+    });
+    var lg = document.getElementById('lgpd'); document.getElementById('chk-wrap').classList.toggle('err', !lg.checked); if (!lg.checked) bad(lg);
+    if (!ok){ first.focus(); return; }
+
+    var fd = new FormData(form), dados = {};
+    fd.forEach(function(v,k){ dados[k] = v; });
+    dados.lgpd = true; dados.origem = 'LP turma inaugural'; dados.pagina = location.href.split('?')[0];
+    Object.assign(dados, utm());
+
+    var btn = form.querySelector('button'); btn.disabled = true;
+    function concluir(){
+      window.dataLayer.push({event:'lead', programa:dados.programa, objetivo:dados.objetivo, momento:dados.momento});
+      if (window.fbq) fbq('track','Lead');
+      form.style.display = 'none';
+      var okEl = document.getElementById('ok'); okEl.classList.add('show');
+      if (CONFIG.whatsapp){
+        var wa = document.getElementById('ok-wa');
+        wa.href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent('Oi! Me chamo ' + dados.nome.split(' ')[0] + ' e quero saber da turma inaugural da Wise Up Maceió.');
+        wa.hidden = false;
+      }
+      okEl.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'center'});
+    }
+    if (!CONFIG.endpointLead){ concluir(); return; }
+    fetch(CONFIG.endpointLead, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(dados)})
+      .then(concluir).catch(concluir);
+  });
+  form.querySelectorAll('input').forEach(function(i){
+    function limpa(){ var w = i.closest('.f, fieldset, .chk'); if (w) w.classList.remove('err'); }
+    i.addEventListener('input', limpa); i.addEventListener('change', limpa);
+  });
+})();
+</script>
+</body>
+</html>
