@@ -718,6 +718,15 @@ main section h2{font-size:clamp(34px,4.6vw,72px);font-weight:600;text-transform:
 .hot{white-space:nowrap}
 .clock .hot{justify-content:center}
 @media (max-width:400px){.hot{padding:15px 22px;font-size:15.5px}}
+
+/* pop-up com o gradiente animado das soft skills */
+.pop .in{isolation:isolate;border-color:transparent;
+  background:radial-gradient(90% 70% at var(--gx) var(--gy),rgba(196,2,75,.55),rgba(224,69,127,.16) 45%,transparent 72%),linear-gradient(160deg,#17171B,#0F0F12);
+  box-shadow:inset 0 0 0 1px var(--night-line);animation:dglow 7s ease-in-out infinite alternate}
+.pop .in::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;
+  background:conic-gradient(from var(--a),transparent 0 60%,rgba(224,69,127,.95) 74%,#fff 80%,var(--mg) 86%,transparent 96%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:dspin 5s linear infinite}
+@media (prefers-reduced-motion:reduce){.pop .in,.pop .in::after{animation:none}}
 </style>
 </head>
 <body>
