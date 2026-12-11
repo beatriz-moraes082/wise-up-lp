@@ -831,6 +831,26 @@ main section h2{font-size:clamp(34px,4.6vw,72px);font-weight:600;text-transform:
 .sbar:not(.show){transform:translateY(calc(100% + 40px + env(safe-area-inset-bottom)));opacity:0;visibility:hidden;pointer-events:none}
 .sbar{transition:transform .5s var(--ease),opacity .35s,visibility 0s linear .5s}
 .sbar.show{opacity:1;visibility:visible;transition:transform .5s var(--ease),opacity .35s,visibility 0s}
+
+/* perguntas frequentes */
+.faq{background:var(--soft)}
+.fq-wrap{display:grid;grid-template-columns:4fr 8fr;column-gap:clamp(28px,5vw,80px);align-items:start}
+.fq{border-top:1px solid var(--line)}
+.fq-i{border-bottom:1px solid var(--line)}
+.fq-i summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;cursor:pointer}
+.fq-i summary::-webkit-details-marker{display:none}
+.fq-i h3{font-size:clamp(18px,1.6vw,21px);font-weight:600;letter-spacing:-.01em;line-height:1.3;text-transform:none}
+.fq-x{position:relative;flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);transition:background .3s,border-color .3s}
+.fq-x::before,.fq-x::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:var(--mg);translate:-50% -50%;transition:transform .35s var(--ease)}
+.fq-x::after{transform:rotate(90deg)}
+.fq-i[open] .fq-x{background:var(--mg);border-color:var(--mg)}
+.fq-i[open] .fq-x::before,.fq-i[open] .fq-x::after{background:#fff}
+.fq-i[open] .fq-x::after{transform:rotate(0)}
+.fq-i summary:hover h3{color:var(--mg)}
+.fq-i p{padding:0 56px 26px 0;color:var(--ink-2);font-size:16.5px;line-height:1.65;max-width:68ch}
+footer .upd{margin-top:22px;font-size:12.5px;color:#7C7C84}
+footer .upd+.legal{margin-top:8px}
+@media (max-width:900px){.fq-wrap{grid-template-columns:1fr}.fq{margin-top:28px}.fq-i p{padding-right:0}}
 </style>
 </head>
 <body>
@@ -1203,6 +1223,21 @@ main section h2{font-size:clamp(34px,4.6vw,72px);font-weight:600;text-transform:
   </div>
 </section>
 
+<!-- ===================== PERGUNTAS FREQUENTES ===================== -->
+<section class="pad faq" id="perguntas">
+  <div class="wrap fq-wrap">
+    <h2 class="rv">Perguntas frequentes</h2>
+    <div class="fq rv">
+      <details class="fq-i" open><summary><h3>O que é a Wise Up Maceió?</h3><span class="fq-x" aria-hidden="true"></span></summary><p>É a primeira sede presencial da Wise Up em Maceió, na Av. João Davino, 708, em Jatiúca. São três programas: Executive, pra adultos que precisam do inglês no trabalho; Teens, pra quem tem de 10 a 16 anos; e Silver, pra quem tem 65 anos ou mais. As aulas começam em 14 de janeiro.</p></details>
+      <details class="fq-i"><summary><h3>Quanto tempo dura o curso?</h3><span class="fq-x" aria-hidden="true"></span></summary><p>O Executive leva 18 meses, do zero à fluência. O Teens dura 42 meses e o Silver, 36 meses.</p></details>
+      <details class="fq-i"><summary><h3>Como são as aulas do Executive?</h3><span class="fq-x" aria-hidden="true"></span></summary><p>São 2 aulas de 1h30 por semana, tudo em inglês, numa turma só de adultos, com a maior parte da aula você falando. A cada 2 meses, em vez de prova, você apresenta um projeto em inglês pra turma.</p></details>
+      <details class="fq-i"><summary><h3>Quais são os horários?</h3><span class="fq-x" aria-hidden="true"></span></summary><p>As turmas do Executive vão das 7h às 22h, com opções de segunda e quarta, terça e quinta (1h30 por aula) ou sábado (3h, de manhã ou à tarde). O horário da sua turma você combina na conversa.</p></details>
+      <details class="fq-i"><summary><h3>Até quando vale o desconto da turma inaugural?</h3><span class="fq-x" aria-hidden="true"></span></summary><p>Até 44% de desconto na mensalidade pra quem garantir a vaga até 31 de dezembro. O desconto máximo vale pra pagamento até o dia 5. Os valores a gente passa na conversa pelo WhatsApp.</p></details>
+      <details class="fq-i"><summary><h3>Como faço pra me matricular?</h3><span class="fq-x" aria-hidden="true"></span></summary><p>Preencha o formulário desta página. A equipe te chama no WhatsApp pra marcar sua entrevista de avaliação, e aí você conhece a condição da turma inaugural.</p></details>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer>
@@ -1211,6 +1246,7 @@ main section h2{font-size:clamp(34px,4.6vw,72px);font-weight:600;text-transform:
       <a class="logo" href="#topo"><img src="img/logo-wiseup-branco.png" alt="Wise Up" width="800" height="153" style="height:20px" loading="lazy"><small>Maceió</small></a>
       <span>Av. João Davino, 708, Jatiúca, Maceió · <a href="https://wa.me/558291854060" target="_blank" rel="noopener" data-cta="rodape_whats">WhatsApp (82) 9185-4060</a> · <a href="https://www.instagram.com/wiseupmaceio/" target="_blank" rel="noopener">@wiseupmaceio</a></span>
     </div>
+    <p class="upd">Página atualizada em <time datetime="2026-12-11">11 de dezembro de 2026</time>.</p>
     <p class="legal">Unidade franqueada Wise Up. Vídeos de alunos e projetos de outras unidades da rede Wise Up. Condição da turma inaugural válida para matrículas feitas até 31/12/2026. O percentual de desconto é calculado sobre o valor de tabela da mensalidade, com pagamento até o dia 5 de cada mês. Material didático vendido à parte. Valores e condições apresentados no atendimento e sujeitos a alteração.</p>
   </div>
 </footer>
