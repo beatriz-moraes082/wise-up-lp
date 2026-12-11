@@ -101,10 +101,10 @@ header.solid .hd{box-shadow:0 0 0 1px rgba(11,11,13,.08),0 16px 36px -14px rgba(
 @keyframes rise{to{transform:none}}
 @keyframes chip{to{width:1.7em}}
 @keyframes fade{to{opacity:1}}
-.intro-bot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 32px;margin-top:auto;padding-top:40px;opacity:0;animation:fade .8s var(--ease) 1.2s forwards}
+.intro-bot{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;margin-top:auto;padding-top:40px;opacity:0;animation:fade .8s var(--ease) 1.2s forwards}
 .intro-bot p{max-width:44ch;color:var(--ink-2);font-size:17px;line-height:1.5}
 .intro-bot p b{color:var(--mg)}
-.intro-bot .cta{display:flex;flex-wrap:wrap;gap:10px}
+.intro-bot .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 @media (prefers-reduced-motion:reduce){.giant .t{transform:none;animation:none}.chip{width:1.7em;animation:none}.intro-top,.intro-bot,.giant small{opacity:1;animation:none}}
 @media (max-width:700px){
   .intro{padding-top:88px;min-height:92svh}
@@ -234,7 +234,7 @@ header.solid .hd{box-shadow:0 0 0 1px rgba(11,11,13,.08),0 16px 36px -14px rgba(
   .dcard{min-height:0}
 }
 
-.cta-row{display:flex;flex-wrap:wrap;gap:14px 36px;margin-top:clamp(36px,5vw,56px)}
+.cta-row{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 36px;margin-top:clamp(36px,5vw,56px)}
 .head.c~.cta-row,.cta-row.c{justify-content:center}
 .prog .p-go{align-self:flex-start;margin-top:auto;padding-top:24px}
 .prog ul{margin-bottom:0}
@@ -642,7 +642,6 @@ main section h2{font-size:clamp(34px,4.6vw,72px);font-weight:600;text-transform:
 .head>h2{grid-column:2;grid-row:1/span 3;margin-top:0!important}
 .head>.lead,.head.c .lead{grid-column:1;grid-row:2;margin:20px 0 0;font-size:17px;line-height:1.6;max-width:40ch}
 .night .lead{color:var(--night-mut)}
-.head.c~.cta-row{justify-content:flex-start}
 @media (max-width:900px){.head,.head.c{grid-template-columns:1fr}.head>h2{grid-column:1;grid-row:1}.head>.eyebrow{grid-row:2;margin-top:22px}.head>.lead,.head.c .lead{grid-row:3}}
 /* sem brilhos de fundo */
 .glow::before,.skillbox::before,.offer::after,.pop .in::before{display:none}
