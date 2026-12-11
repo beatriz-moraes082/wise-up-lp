@@ -855,6 +855,12 @@ footer .upd+.legal{margin-top:8px}
 /* contraste AA na pasta magenta (02 · Fale) */
 .f2 .f-tab{color:rgba(255,255,255,.92)}
 .f2 .f-d{color:rgba(255,255,255,.92)}
+
+/* Onde fica: fundo claro (não emenda com o formulário escuro) */
+.local-sec{background:var(--white)}
+.local-sec .addr{background:var(--soft);border-color:var(--line)}
+.local-sec .addr span{color:var(--mut)}
+.local-sec .mapbox{background:var(--soft);border-color:var(--line);box-shadow:0 30px 60px -36px rgba(11,11,13,.25)}
 </style>
 </head>
 <body>
@@ -1209,7 +1215,7 @@ footer .upd+.legal{margin-top:8px}
 </section>
 
 <!-- ===================== ONDE FICA ===================== -->
-<section class="pad night glow" id="local">
+<section class="pad local-sec" id="local">
   <div class="wrap local">
     <div>
       <p class="eyebrow rv">Onde fica</p>
