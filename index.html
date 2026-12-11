@@ -191,7 +191,19 @@ header.solid .hd{box-shadow:0 0 0 1px rgba(11,11,13,.08),0 16px 36px -14px rgba(
 .r-val.new{color:#fff;transform:none;margin-left:14px;bottom:auto;top:50%;margin-top:-.5em;transition-delay:1.9s}
 #race.in .r-val{opacity:1}
 .dcards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:clamp(48px,6vw,80px)}
-.dcard{position:relative;display:flex;flex-direction:column;min-height:240px;padding:22px 22px 24px;border:1px solid var(--night-line);border-radius:16px;color:#fff;text-decoration:none;overflow:hidden;isolation:isolate;transition:border-color .4s var(--ease)}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@property --gx{syntax:'<percentage>';inherits:false;initial-value:20%}
+@property --gy{syntax:'<percentage>';inherits:false;initial-value:100%}
+.dcard{position:relative;display:flex;flex-direction:column;min-height:240px;padding:22px 22px 24px;border:1px solid transparent;border-radius:16px;color:#fff;text-decoration:none;overflow:hidden;isolation:isolate;
+  background:radial-gradient(90% 70% at var(--gx) var(--gy),rgba(196,2,75,.42),rgba(224,69,127,.12) 45%,transparent 70%),linear-gradient(160deg,#17171B,#0F0F12);
+  box-shadow:inset 0 0 0 1px var(--night-line);
+  animation:dglow 9s ease-in-out infinite alternate;animation-delay:calc(var(--i,0) * -2.2s)}
+.dcard::after{content:"";position:absolute;inset:0;border-radius:16px;padding:1px;pointer-events:none;
+  background:conic-gradient(from var(--a),transparent 0 62%,rgba(224,69,127,.9) 75%,#fff 80%,var(--mg) 86%,transparent 96%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  animation:dspin 7s linear infinite;animation-delay:calc(var(--i,0) * -1.75s)}
+@keyframes dspin{to{--a:360deg}}
+@keyframes dglow{0%{--gx:10%;--gy:105%}50%{--gx:85%;--gy:75%}100%{--gx:40%;--gy:-5%}}
 .dcard::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--mg);clip-path:circle(0% at 0% 100%);transition:clip-path .7s var(--ease)}
 .dcard:hover::before,.dcard:focus-visible::before{clip-path:circle(150% at 0% 100%)}
 .dcard:hover,.dcard:focus-visible{border-color:var(--mg)}
@@ -202,7 +214,7 @@ header.solid .hd{box-shadow:0 0 0 1px rgba(11,11,13,.08),0 16px 36px -14px rgba(
 .dc-go svg{width:16px;height:16px}
 .dcard:hover .dc-tag,.dcard:hover .dc-tx,.dcard:focus-visible .dc-tx{color:#FFE4EE;border-color:rgba(255,255,255,.45)}
 .dcard:hover .dc-go{transform:rotate(45deg);border-color:#fff}
-@media (prefers-reduced-motion:reduce){.r-bar,.r-rng,.r-val,.dcard::before{transition:none}}
+@media (prefers-reduced-motion:reduce){.r-bar,.r-rng,.r-val,.dcard::before{transition:none}.dcard,.dcard::after{animation:none}}
 @media (max-width:1000px){.dcards{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:900px){.dif-top{grid-template-columns:1fr}.dif-h{order:-1}}
 @media (max-width:700px){
@@ -666,10 +678,10 @@ footer .legal{margin-top:22px;font-size:12.5px;line-height:1.55;max-width:90ch;c
     </div>
 
     <div class="dcards">
-      <a class="dcard rv" href="#metodo" style="--dl:0.00s" data-cta="dobra3_1"><span class="dc-tag">/Método</span><b>Sem pausa de férias</b><span class="dc-tx">O curso segue o ano todo, então você não perde o ritmo no meio do caminho.</span><span class="dc-go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14L14 6M7.5 6H14v6.5"/></svg></span></a>
-      <a class="dcard rv" href="#metodo" style="--dl:0.08s" data-cta="dobra3_2"><span class="dc-tag">/Método</span><b>Turma só de adultos</b><span class="dc-tx">Você conversa com gente da sua fase da vida, com a mesma rotina corrida.</span><span class="dc-go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14L14 6M7.5 6H14v6.5"/></svg></span></a>
-      <a class="dcard rv" href="#metodo" style="--dl:0.16s" data-cta="dobra3_3"><span class="dc-tag">/Método</span><b>Aula toda em inglês</b><span class="dc-tx">Desde a primeira aula, a conversa na sala acontece em inglês.</span><span class="dc-go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14L14 6M7.5 6H14v6.5"/></svg></span></a>
-      <a class="dcard rv" href="#metodo" style="--dl:0.24s" data-cta="dobra3_4"><span class="dc-tag">/Método</span><b>Projeto em vez de prova</b><span class="dc-tx">A cada 2 meses você apresenta um projeto em inglês, em vez de fazer prova.</span><span class="dc-go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14L14 6M7.5 6H14v6.5"/></svg></span></a>
+      <a class="dcard rv" href="#metodo" style="--dl:0.00s;--i:0" data-cta="dobra3_1"><span class="dc-tag">/Método</span><b>Sem pausa de férias</b><span class="dc-tx">O curso segue o ano todo, então você não perde o ritmo no meio do caminho.</span><span class="dc-go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14L14 6M7.5 6H14v6.5"/></svg></span></a>
+      <a class="dcard rv" href="#metodo" style="--dl:0.08s;--i:1" data-cta="dobra3_2"><span class="dc-tag">/Método</span><b>Turma só de adultos</b><span class="dc-tx">Você conversa com gente da sua fase da vida, com a mesma rotina corrida.</span><span class="dc-go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14L14 6M7.5 6H14v6.5"/></svg></span></a>
+      <a class="dcard rv" href="#metodo" style="--dl:0.16s;--i:2" data-cta="dobra3_3"><span class="dc-tag">/Método</span><b>Aula toda em inglês</b><span class="dc-tx">Desde a primeira aula, a conversa na sala acontece em inglês.</span><span class="dc-go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14L14 6M7.5 6H14v6.5"/></svg></span></a>
+      <a class="dcard rv" href="#metodo" style="--dl:0.24s;--i:3" data-cta="dobra3_4"><span class="dc-tag">/Método</span><b>Projeto em vez de prova</b><span class="dc-tx">A cada 2 meses você apresenta um projeto em inglês, em vez de fazer prova.</span><span class="dc-go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14L14 6M7.5 6H14v6.5"/></svg></span></a>
     </div>
   </div>
 </section>
