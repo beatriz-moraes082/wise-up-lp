@@ -116,6 +116,54 @@ header.solid .hd{box-shadow:0 0 0 1px rgba(11,11,13,.08),0 16px 36px -14px rgba(
   .intro-bot .cta,.intro-bot .btn{width:100%}
 }
 
+/* ===== dobra 2: Executive (bloco magenta) ===== */
+.exsec{background:var(--mg);color:#fff;padding:clamp(80px,9vw,128px) 0 clamp(72px,8vw,112px);overflow:hidden}
+.ex-top{display:grid;grid-template-columns:4fr 8fr;gap:clamp(28px,5vw,80px);align-items:start}
+.ex-tag{font:600 13px/1.5 var(--ff);letter-spacing:.14em;text-transform:uppercase;color:#FFD3E2}
+.ex-side>p:not(.ex-tag){color:#FFE4EE;font-size:17px;line-height:1.6;margin-top:20px;max-width:40ch}
+.ex-side .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn.w{background:#fff;color:var(--mg)}
+.btn.w:hover{background:#FFE4EE;color:var(--mg-dark);box-shadow:0 14px 30px -12px rgba(0,0,0,.35)}
+.btn.wo{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+.btn.wo:hover{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1.5px #fff}
+.ex-h{font-size:clamp(38px,5.4vw,84px);font-weight:600;text-transform:uppercase;letter-spacing:-.03em;line-height:1;color:#fff}
+.ex-h em{font-style:normal;color:#fff}
+.ex-h .mark path{stroke:#fff;opacity:.5}
+.ex-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:clamp(52px,6vw,88px);align-items:start}
+.ph{position:relative;margin:0;border-radius:14px;overflow:hidden;background:var(--mg-dark);isolation:isolate}
+.ph img,.ph video{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.4s var(--ease) var(--dl,0s)}
+.ph::after{content:"";position:absolute;inset:auto 0 0;height:45%;z-index:0;background:linear-gradient(transparent,rgba(11,11,13,.55))}
+.ph figcaption{position:absolute;left:16px;bottom:14px;z-index:1;font-size:14px;font-weight:600;color:#fff}
+.ph{clip-path:inset(100% 0 0 0);transition:clip-path 1.2s var(--ease) var(--dl,0s)}
+.ex-grid.in .ph{clip-path:inset(0)}
+.ex-grid.in .ph img,.ex-grid.in .ph video{transform:none}
+.ph1{grid-column:1/5;aspect-ratio:4/5}
+.ph2{grid-column:5/8;aspect-ratio:4/5;margin-top:96px}
+.ph3{grid-column:8/10;aspect-ratio:3/5;margin-top:32px}
+.ph3 img{object-position:80% 50%}
+.ph4{grid-column:10/13;aspect-ratio:4/5;margin-top:140px}
+.ex-note{margin-top:16px;font-size:13px;color:#FFD3E2}
+.ex-stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(56px,7vw,96px);border-top:1px solid rgba(255,255,255,.3)}
+.ex-stats>div{padding:28px 0 0 clamp(20px,3vw,40px);border-left:1px solid rgba(255,255,255,.3)}
+.ex-stats>div:first-child{padding-left:0;border-left:0}
+.ex-stats strong{display:flex;align-items:baseline;gap:10px;font:300 clamp(54px,7vw,104px)/1 var(--ff);letter-spacing:-.045em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ex-stats small{font-size:clamp(16px,1.6vw,22px);font-weight:500;letter-spacing:0;color:#FFD3E2}
+.ex-stats>div>span{display:block;color:#FFD3E2;font-size:15px;margin-top:12px}
+@media (prefers-reduced-motion:reduce){.ph{clip-path:none;transition:none}.ph img,.ph video{transform:none;transition:none}}
+@media (max-width:900px){
+  .ex-top{grid-template-columns:1fr}
+  .ex-h{order:-1}
+  .ex-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .ph1{grid-column:1;grid-row:span 2;aspect-ratio:auto;align-self:stretch}
+  .ph2,.ph3,.ph4{grid-column:2;margin-top:0;aspect-ratio:4/5}
+  .ph4{grid-column:1/-1;aspect-ratio:16/9}
+}
+@media (max-width:560px){
+  .ex-stats{grid-template-columns:1fr}
+  .ex-stats>div{padding:22px 0 22px;border-left:0;border-bottom:1px solid rgba(255,255,255,.3)}
+  .ex-stats>div:last-child{border-bottom:0}
+}
+
 /* ===== hero ===== */
 .hero{padding:clamp(72px,8vw,112px) 0 80px;background:var(--white);overflow:hidden}
 .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,80px);align-items:center}
@@ -166,13 +214,13 @@ header.solid .hd{box-shadow:0 0 0 1px rgba(11,11,13,.08),0 16px 36px -14px rgba(
 .hero .exec{margin-top:0}
 
 /* ===== faixa de inauguração ===== */
-.inaug{background:var(--mg);color:#fff}
+.inaug{background:var(--white);color:var(--ink)}
 .inaug-in{display:flex;align-items:center;gap:18px;padding:22px 0}
-.ib-pin{flex:none;width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.16);display:grid;place-items:center}
+.ib-pin{flex:none;width:48px;height:48px;border-radius:14px;background:var(--mg-tint);color:var(--mg);display:grid;place-items:center}
 .ib-pin svg{width:24px;height:24px}
 .inaug b{display:block;font-size:clamp(17px,1.8vw,21px);line-height:1.25;letter-spacing:-.01em}
-.inaug p span{display:block;font-size:15px;color:#FFD3E2;margin-top:2px}
-.ib-go{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--mg);font-weight:700;font-size:15px;text-decoration:none;border-radius:999px;padding:13px 20px;transition:transform .2s var(--ease)}
+.inaug p span{display:block;font-size:15px;color:var(--mut);margin-top:2px}
+.ib-go{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:8px;background:var(--mg);color:#fff;font-weight:700;font-size:15px;text-decoration:none;border-radius:999px;padding:13px 20px;transition:transform .2s var(--ease)}
 .ib-go:hover{transform:translateY(-2px)}
 .ib-go:hover .ar{transform:translateX(3px)}
 .ib-go .ar{transition:transform .2s}
@@ -512,31 +560,33 @@ footer .legal{margin-top:22px;font-size:12.5px;line-height:1.55;max-width:90ch;c
 </section>
 
 
-<!-- ===================== HERO ===================== -->
-<section class="hero" id="executive">
-  <div class="wrap hero-grid">
-    <div>
-      <p class="exec rv">Wise Up Executive · para empresários e profissionais</p>
-      <h2 class="rv hl" style="--dl:.06s">Fale inglês no trabalho em <em class="mark">18&nbsp;meses.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 50 4, 120 4, 197 11"/></svg></em></h2>
-      <p class="lead rv" style="--dl:.12s">Você já estudou inglês e ainda trava numa reunião ou numa apresentação? No Executive a maior parte da aula é você falando, numa turma só de adultos, com temas como negociação, liderança e oratória.</p>
-      <div class="cta rv" style="--dl:.18s">
-        <a class="btn" href="#vaga" data-cta="hero">Quero minha vaga <span class="ar">→</span></a>
-        <a class="btn ghost" href="#aulas" data-cta="hero_videos">Ver como é a aula</a>
+<!-- ===================== DOBRA 2: EXECUTIVE ===================== -->
+<section class="exsec" id="executive">
+  <div class="wrap">
+    <div class="ex-top">
+      <div class="ex-side">
+        <p class="ex-tag rv">Wise Up Executive<br>pra empresários e profissionais</p>
+        <p class="rv" style="--dl:.08s">Você já estudou inglês e ainda trava numa reunião ou numa apresentação? No Executive a maior parte da aula é você falando, numa turma só de adultos, com temas como negociação, liderança e oratória.</p>
+        <div class="cta rv" style="--dl:.14s">
+          <a class="btn w" href="#vaga" data-cta="executive">Quero minha vaga <span class="ar">→</span></a>
+          <a class="btn wo" href="#aulas" data-cta="executive_videos">Ver como é a aula</a>
+        </div>
       </div>
-      <p class="offer-pill rv" style="--dl:.22s"><b>até 44% off</b> na mensalidade se você se matricular até 31/12</p>
-      <div class="stats rv" style="--dl:.26s">
-        <div><strong><span data-count="18">18</span> meses</strong><span>do zero à fluência</span></div>
-        <div><strong><span data-count="70">70</span>%</strong><span>da aula você fala</span></div>
-        <div><strong><span data-count="420">420</span></strong><span>escolas no Brasil</span></div>
-      </div>
+      <h2 class="ex-h rv">Fale inglês no trabalho em <em class="mark">18&nbsp;meses.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 50 4, 120 4, 197 11"/></svg></em></h2>
     </div>
-    <div class="phone rv" style="--dl:.15s">
-      <div class="vid">
-        <video id="hero-v" src="media/hero.mp4" poster="media/hero.jpg" autoplay muted loop playsinline preload="auto" aria-label="Alunos da rede Wise Up apresentando projetos em inglês"></video>
-        <p class="cap">Dia de apresentação de projeto<small>Alunos da rede Wise Up</small></p>
-      </div>
-      <div class="float f1"><strong>70%</strong>da aula<br>falando</div>
-      <div class="float f2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18M4 4v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V4M12 15v3M8 21l4-3 4 3"/></svg></span>Projeto em<br>vez de prova</div>
+
+    <div class="ex-grid" id="exgrid">
+      <figure class="ph ph1"><video id="hero-v" src="media/hero.mp4" poster="media/hero.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Alunos da rede Wise Up apresentando projetos em inglês"></video><figcaption>Dia de apresentação</figcaption></figure>
+      <figure class="ph ph2" style="--dl:.12s"><img src="media/ex-apresentacao.jpg" alt="Aluno apresentando um projeto em inglês para a turma" loading="lazy" width="480" height="600"><figcaption>Projeto em vez de prova</figcaption></figure>
+      <figure class="ph ph3" style="--dl:.24s"><img src="media/ex-projeto.jpg" alt="Aluna apresentando o projeto Who am I? em inglês" loading="lazy" width="480" height="600"><figcaption>Aula toda em inglês</figcaption></figure>
+      <figure class="ph ph4" style="--dl:.36s"><img src="media/ex-depoimento.jpg" alt="Aluna dando depoimento numa sala da Wise Up" loading="lazy" width="480" height="600"><figcaption>Turma só de adultos</figcaption></figure>
+    </div>
+    <p class="ex-note rv">Alunos de outras unidades da rede Wise Up.</p>
+
+    <div class="ex-stats rv">
+      <div><strong><span data-count="18">18</span><small>meses</small></strong><span>do zero à fluência</span></div>
+      <div><strong><span data-count="70">70</span><small>%</small></strong><span>da aula você está falando</span></div>
+      <div><strong><span data-count="420">420</span><small>escolas</small></strong><span>da rede Wise Up no Brasil</span></div>
     </div>
   </div>
 </section>
@@ -955,7 +1005,7 @@ var io = new IntersectionObserver(function(es){
     io.unobserve(e.target);
   });
 }, {threshold:.15, rootMargin:'0px 0px -40px 0px'});
-document.querySelectorAll('main section:not(.intro) .rv, #path, #race, #mix').forEach(function(el){ io.observe(el); });
+document.querySelectorAll('main section:not(.intro) .rv, #path, #race, #mix, #exgrid').forEach(function(el){ io.observe(el); });
 
 /* ===== Modal de vídeo ===== */
 (function(){
