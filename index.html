@@ -697,6 +697,27 @@ main section h2{font-size:clamp(34px,4.6vw,72px);font-weight:600;text-transform:
 .prog .dur strong{display:inline-block;transition:transform .5s var(--ease)}
 .prog:hover .dur strong{transform:scale(1.08);transform-origin:left bottom}
 @media (prefers-reduced-motion:reduce){.prog,.prog::after{animation:none}}
+
+/* Teens e Silver: só o contorno animado, sem luz no fundo */
+.prog:not(.main){background:var(--white);animation:none}
+/* botões de vaga em destaque: cheio + brilho girando no contorno */
+.hot{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--mg);color:#fff!important;border-radius:999px;padding:16px 28px;font:600 16px/1 var(--ff);text-decoration:none;transition:transform .3s var(--ease),background .3s}
+.hot::after{content:"";position:absolute;inset:-2px;left:-2px;right:-2px;bottom:-2px;height:auto;border-radius:inherit;padding:2px;transform:none!important;pointer-events:none;
+  background:conic-gradient(from var(--a),transparent 0 55%,rgba(255,255,255,.2) 65%,#fff 78%,var(--mg-2) 86%,transparent 96%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:dspin 3.2s linear infinite}
+.hot:hover{background:var(--mg-dark);transform:translateY(-2px)}
+.hot .ar{transition:transform .4s var(--ease)}.hot:hover .ar{transform:translateX(4px)}
+/* em fundo magenta o botão fica branco */
+.exsec .hot,.offer .hot{background:#fff;color:var(--mg)!important}
+.exsec .hot:hover,.offer .hot:hover{background:#FFE6EF}
+.exsec .hot::after,.offer .hot::after{background:conic-gradient(from var(--a),transparent 0 55%,rgba(255,255,255,.3) 65%,#fff 78%,#FFD3E2 86%,transparent 96%);inset:-4px;padding:2px}
+@media (prefers-reduced-motion:reduce){.hot::after{animation:none}}
+.offer .clock .hot{background:var(--mg);color:#fff!important}
+.offer .clock .hot:hover{background:var(--mg-dark)}
+.offer .clock .hot::after{background:conic-gradient(from var(--a),transparent 0 55%,rgba(255,255,255,.2) 65%,#fff 78%,var(--mg-2) 86%,transparent 96%);inset:-2px}
+.hot{white-space:nowrap}
+.clock .hot{justify-content:center}
+@media (max-width:400px){.hot{padding:15px 22px;font-size:15.5px}}
 </style>
 </head>
 <body>
@@ -724,7 +745,7 @@ main section h2{font-size:clamp(34px,4.6vw,72px);font-weight:600;text-transform:
     <div class="intro-bot">
       <p><b>Até 44% off</b> na mensalidade pra quem se matricular até 31/12.</p>
       <div class="cta">
-        <a class="btn" href="#vaga" data-cta="dobra1">Quero minha vaga <span class="ar">→</span></a>
+        <a class="btn hot" href="#vaga" data-cta="dobra1">Quero minha vaga <span class="ar">→</span></a>
       </div>
     </div>
   </div>
@@ -739,7 +760,7 @@ main section h2{font-size:clamp(34px,4.6vw,72px);font-weight:600;text-transform:
         <p class="ex-tag rv">Wise Up Executive<br>pra empresários e profissionais</p>
         <p class="rv" style="--dl:.08s">Você já estudou inglês e ainda trava numa reunião ou numa apresentação? No Executive a maior parte da aula é você falando, numa turma só de adultos, com temas como negociação, liderança e oratória.</p>
         <div class="cta rv" style="--dl:.14s">
-          <a class="lk" href="#vaga" data-cta="executive">Quero minha vaga <span class="ar">→</span></a>
+          <a class="lk hot" href="#vaga" data-cta="executive">Quero minha vaga <span class="ar">→</span></a>
           <a class="lk lk-2" href="#aulas" data-cta="executive_videos">Ver como é a aula <span class="ar">→</span></a>
         </div>
       </div>
@@ -790,7 +811,7 @@ main section h2{font-size:clamp(34px,4.6vw,72px);font-weight:600;text-transform:
       <a class="dcard rv" href="#metodo" style="--dl:0.16s;--i:2" data-cta="dobra3_3"><span class="dc-tag">/Método</span><b>Aula toda em inglês</b><span class="dc-tx">Desde a primeira aula, a conversa na sala acontece em inglês.</span><span class="dc-go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14L14 6M7.5 6H14v6.5"/></svg></span></a>
       <a class="dcard rv" href="#metodo" style="--dl:0.24s;--i:3" data-cta="dobra3_4"><span class="dc-tag">/Método</span><b>Projeto em vez de prova</b><span class="dc-tx">A cada 2 meses você apresenta um projeto em inglês, em vez de fazer prova.</span><span class="dc-go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14L14 6M7.5 6H14v6.5"/></svg></span></a>
     </div>
-    <div class="cta-row rv"><a class="btn" href="#vaga" data-cta="dobra3">Quero começar falando <span class="ar">→</span></a><a class="btn" href="#programas" data-cta="dobra3_programas">Conheça os outros programas <span class="ar">→</span></a></div>
+    <div class="cta-row rv"><a class="btn hot" href="#vaga" data-cta="dobra3">Quero começar falando <span class="ar">→</span></a><a class="btn" href="#programas" data-cta="dobra3_programas">Conheça os outros programas <span class="ar">→</span></a></div>
   </div>
 </section>
 
@@ -824,7 +845,7 @@ main section h2{font-size:clamp(34px,4.6vw,72px);font-weight:600;text-transform:
         <span class="tx"><span class="k">Projetos</span><h3>Um projeto a cada 2 meses</h3><p class="d">15 s</p></span>
       </button>
     </div>
-    <div class="cta-row rv"><a class="btn" href="#vaga" data-cta="aulas">Quero uma aula assim <span class="ar">→</span></a><a class="btn ghost" href="#metodo" data-cta="aulas_metodo">Entender o método <span class="ar">→</span></a></div>
+    <div class="cta-row rv"><a class="btn hot" href="#vaga" data-cta="aulas">Quero uma aula assim <span class="ar">→</span></a><a class="btn ghost" href="#metodo" data-cta="aulas_metodo">Entender o método <span class="ar">→</span></a></div>
   </div>
 </section>
 
@@ -879,7 +900,7 @@ main section h2{font-size:clamp(34px,4.6vw,72px);font-weight:600;text-transform:
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>Gestão de tempo</div>
       </div>
     </div>
-    <div class="cta-row rv"><a class="btn" href="#vaga" data-cta="metodo">Quero minha vaga <span class="ar">→</span></a><a class="btn ghost" href="#programas" data-cta="metodo_programas">Conheça os outros programas <span class="ar">→</span></a></div>
+    <div class="cta-row rv"><a class="btn hot" href="#vaga" data-cta="metodo">Quero minha vaga <span class="ar">→</span></a><a class="btn ghost" href="#programas" data-cta="metodo_programas">Conheça os outros programas <span class="ar">→</span></a></div>
   </div>
 </section>
 
@@ -901,7 +922,7 @@ main section h2{font-size:clamp(34px,4.6vw,72px);font-weight:600;text-transform:
       <div class="rv" style="--dl:.06s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M3 9l2.5-5 15 3-1 2M8 4.6l2 3.6M13 5.6l2 3.4"/></svg><p><strong>36 documentários</strong><span>gravados nos EUA com empreendedores</span></p></div>
       <div class="rv" style="--dl:.12s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><p><strong>Plataforma 24h</strong><span>acesso pra vida toda</span></p></div>
     </div>
-    <div class="cta-row rv"><a class="btn" href="#vaga" data-cta="jornada">Quero começar em janeiro <span class="ar">→</span></a></div>
+    <div class="cta-row rv"><a class="btn hot" href="#vaga" data-cta="jornada">Quero começar em janeiro <span class="ar">→</span></a></div>
   </div>
 </section>
 
@@ -918,7 +939,7 @@ main section h2{font-size:clamp(34px,4.6vw,72px);font-weight:600;text-transform:
       <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></span>
       <span class="tx"><strong>Cesar Cielo</strong><span>Recordista olímpico de natação · 1 min</span></span>
     </button>
-    <div class="cta-row rv"><a class="btn" href="#vaga" data-cta="cielo">Quero minha vaga <span class="ar">→</span></a><a class="btn" href="#programas" data-cta="cielo_programas">Conheça os outros programas <span class="ar">→</span></a></div>
+    <div class="cta-row rv"><a class="btn hot" href="#vaga" data-cta="cielo">Quero minha vaga <span class="ar">→</span></a><a class="btn" href="#programas" data-cta="cielo_programas">Conheça os outros programas <span class="ar">→</span></a></div>
   </div>
 </section>
 
@@ -964,25 +985,6 @@ main section h2{font-size:clamp(34px,4.6vw,72px);font-weight:600;text-transform:
   </div>
 </section>
 
-<!-- ===================== ONDE FICA ===================== -->
-<section class="pad night glow" id="local">
-  <div class="wrap local">
-    <div>
-      <p class="eyebrow rv">Onde fica</p>
-      <h2 class="rv" style="margin-top:14px">A primeira sede da Wise Up <em>em Maceió</em></h2>
-      <p class="lead rv">Na Av. João Davino, em Jatiúca. A escola inaugura em janeiro e a turma inaugural começa em 14 de janeiro.</p>
-      <div class="addr rv">
-        <span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
-        <p><b>Av. João Davino, 708</b><span>Jatiúca, Maceió · AL</span></p>
-      </div>
-      <a class="btn rv" id="maps-btn" href="https://www.google.com/maps/place/Wise+Up+Macei%C3%B3+-+Escola+de+ingl%C3%AAs/@-9.6427762,-35.7082315,827m/data=!3m2!1e3!4b1!4m6!3m5!1s0x701451292544aeb:0x12fc092fc1ee68b9!8m2!3d-9.6427815!4d-35.7056566!16s%2Fg%2F11p7f867f4" target="_blank" rel="noopener" data-cta="abrir_maps">Abrir no Google Maps <span class="ar">→</span></a>
-    </div>
-    <div class="mapbox rv sc">
-      <iframe src="https://maps.google.com/maps?q=-9.6427815,-35.7056566&amp;z=16&amp;hl=pt-BR&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa: Wise Up Maceió, Av. João Davino, 708, Jatiúca"></iframe>
-    </div>
-  </div>
-</section>
-
 <!-- ===================== OFERTA ===================== -->
 <section class="pad" id="oferta">
   <div class="wrap">
@@ -1005,9 +1007,28 @@ main section h2{font-size:clamp(34px,4.6vw,72px);font-weight:600;text-transform:
           <div><strong id="cd-m">--</strong><span>min</span></div>
           <div><strong id="cd-s">--</strong><span>seg</span></div>
         </div>
-        <a class="btn" href="#vaga" data-cta="oferta">Quero esse desconto <span class="ar">→</span></a>
+        <a class="btn hot" href="#vaga" data-cta="oferta">Quero esse desconto <span class="ar">→</span></a>
         <p class="sub">O desconto máximo vale pra pagamento até o dia 5. Os valores a gente passa na conversa pelo WhatsApp.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ONDE FICA ===================== -->
+<section class="pad night glow" id="local">
+  <div class="wrap local">
+    <div>
+      <p class="eyebrow rv">Onde fica</p>
+      <h2 class="rv" style="margin-top:14px">A primeira sede da Wise Up <em>em Maceió</em></h2>
+      <p class="lead rv">Na Av. João Davino, em Jatiúca. A escola inaugura em janeiro e a turma inaugural começa em 14 de janeiro.</p>
+      <div class="addr rv">
+        <span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+        <p><b>Av. João Davino, 708</b><span>Jatiúca, Maceió · AL</span></p>
+      </div>
+      <a class="btn rv" id="maps-btn" href="https://www.google.com/maps/place/Wise+Up+Macei%C3%B3+-+Escola+de+ingl%C3%AAs/@-9.6427762,-35.7082315,827m/data=!3m2!1e3!4b1!4m6!3m5!1s0x701451292544aeb:0x12fc092fc1ee68b9!8m2!3d-9.6427815!4d-35.7056566!16s%2Fg%2F11p7f867f4" target="_blank" rel="noopener" data-cta="abrir_maps">Abrir no Google Maps <span class="ar">→</span></a>
+    </div>
+    <div class="mapbox rv sc">
+      <iframe src="https://maps.google.com/maps?q=-9.6427815,-35.7056566&amp;z=16&amp;hl=pt-BR&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa: Wise Up Maceió, Av. João Davino, 708, Jatiúca"></iframe>
     </div>
   </div>
 </section>
@@ -1098,7 +1119,7 @@ main section h2{font-size:clamp(34px,4.6vw,72px);font-weight:600;text-transform:
     <div class="pct">44<small>%</small></div>
     <h3 id="pop-h">de desconto na mensalidade</h3>
     <p>Pra quem se matricular até 31 de dezembro. Em janeiro a tabela da rede sobe.</p>
-    <a class="btn" href="#vaga" id="pop-go" data-cta="popup">Quero esse desconto <span class="ar">→</span></a>
+    <a class="btn hot" href="#vaga" id="pop-go" data-cta="popup">Quero esse desconto <span class="ar">→</span></a>
     <button class="no" id="pop-no">Agora não</button>
   </div>
 </div>
