@@ -84,7 +84,7 @@ header.solid .hd{box-shadow:0 0 0 1px rgba(11,11,13,.08),0 16px 36px -14px rgba(
 /* ===== dobra 1: o nome grande ===== */
 .intro{position:relative;min-height:100svh;display:flex;flex-direction:column;padding:104px 0 32px;background:var(--soft);overflow:hidden;isolation:isolate}
 .intro .wrap{display:flex;flex-direction:column;flex:1;width:min(1680px,100% - 48px);container-type:inline-size}
-.intro-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;font-size:14px;font-weight:600;color:var(--ink-2);opacity:0;animation:fade .8s var(--ease) 1.1s forwards}
+.intro-top{display:flex;flex-wrap:wrap;justify-content:center;text-align:center;gap:10px 24px;font-size:14px;font-weight:600;color:var(--ink-2);opacity:0;animation:fade .8s var(--ease) 1.1s forwards}
 .intro-top span{display:inline-flex;align-items:center;gap:10px}
 .intro-top i{width:8px;height:8px;border-radius:50%;background:var(--mg);box-shadow:0 0 0 4px var(--mg-tint);animation:pulse 2s infinite}
 .giant{margin:auto 0 0;padding-top:40px;font-weight:900;text-transform:uppercase;letter-spacing:-.055em;line-height:.88;font-size:min(10.2cqi,14.5svh);color:var(--ink)}
@@ -121,7 +121,13 @@ header.solid .hd{box-shadow:0 0 0 1px rgba(11,11,13,.08),0 16px 36px -14px rgba(
 .ex-top{display:grid;grid-template-columns:4fr 8fr;gap:clamp(28px,5vw,80px);align-items:start}
 .ex-tag{font:600 13px/1.5 var(--ff);letter-spacing:.14em;text-transform:uppercase;color:#FFD3E2}
 .ex-side>p:not(.ex-tag){color:#FFE4EE;font-size:17px;line-height:1.6;margin-top:20px;max-width:40ch}
-.ex-side .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.ex-side .cta{display:flex;flex-wrap:wrap;gap:14px 36px;margin-top:32px}
+.lk{position:relative;display:inline-flex;align-items:center;gap:8px;padding:4px 0 6px;font-size:17px;font-weight:500;color:#fff;text-decoration:none}
+.lk::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform-origin:right;transition:transform .5s var(--ease)}
+.lk:hover::after{transform:scaleX(0)}
+.lk .ar{transition:transform .4s var(--ease)}
+.lk:hover .ar{transform:translateX(4px)}
+.lk-2{color:#FFD3E2}
 .btn.w{background:#fff;color:var(--mg)}
 .btn.w:hover{background:#FFE4EE;color:var(--mg-dark);box-shadow:0 14px 30px -12px rgba(0,0,0,.35)}
 .btn.wo{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
@@ -162,6 +168,58 @@ header.solid .hd{box-shadow:0 0 0 1px rgba(11,11,13,.08),0 16px 36px -14px rgba(
   .ex-stats{grid-template-columns:1fr}
   .ex-stats>div{padding:22px 0 22px;border-left:0;border-bottom:1px solid rgba(255,255,255,.3)}
   .ex-stats>div:last-child{border-bottom:0}
+}
+
+/* ===== dobra 3: comparação (régua + cards) ===== */
+.dif-top{display:grid;grid-template-columns:4fr 8fr;gap:clamp(28px,5vw,80px);align-items:start}
+.dif-side>p:not(.eyebrow){color:var(--night-mut);font-size:17px;line-height:1.6;margin-top:20px;max-width:40ch}
+.dif-h{font-size:clamp(34px,4.6vw,72px);font-weight:600;text-transform:uppercase;letter-spacing:-.03em;line-height:1.02;color:#fff}
+.dif-h em{font-style:normal;color:var(--mg-2)}
+.ruler{margin-top:clamp(56px,7vw,96px)}
+.r-scale,.r-row{display:grid;grid-template-columns:260px 1fr;gap:28px}
+.r-scale{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--night-mut)}
+.r-yrs{display:grid;grid-template-columns:repeat(6,1fr)}
+.r-yrs span{padding:0 8px 12px 0;border-right:1px solid var(--night-line);text-align:right}
+.r-row{align-items:center;padding:28px 0;border-top:1px solid var(--night-line)}
+.r-row:last-child{border-bottom:1px solid var(--night-line)}
+.r-nm{font-weight:700;font-size:18px;line-height:1.2}
+.r-nm small{display:block;font-weight:400;font-size:14px;color:var(--night-mut);margin-top:4px}
+.r-tr{position:relative;height:64px}
+.r-bar{position:absolute;left:0;top:50%;height:6px;margin-top:-3px;border-radius:6px;width:0;transition:width 1.8s var(--ease) var(--dl,0s)}
+.r-bar.old{background:#55555C;--w:83.4%}
+.r-bar.new{background:var(--mg);height:10px;margin-top:-5px;--w:25%;--dl:.5s;box-shadow:0 0 24px rgba(196,2,75,.6)}
+.r-rng{position:absolute;left:83.4%;right:0;top:50%;height:6px;margin-top:-3px;background:repeating-linear-gradient(90deg,#55555C 0 6px,transparent 6px 11px);opacity:0;transition:opacity .6s var(--ease) 1.6s}
+.race.in .r-bar,#race.in .r-bar{width:var(--w)}
+#race.in .r-rng{opacity:1}
+.r-val{position:absolute;bottom:calc(50% + 12px);left:var(--x);transform:translateX(-100%);font:300 clamp(26px,3vw,44px)/1 var(--ff);letter-spacing:-.03em;white-space:nowrap;color:#E4E4E7;opacity:0;transition:opacity .6s var(--ease) 1.4s}
+.r-val.new{color:#fff;transform:none;margin-left:14px;bottom:auto;top:50%;margin-top:-.5em;transition-delay:1.9s}
+#race.in .r-val{opacity:1}
+.dcards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:clamp(48px,6vw,80px)}
+.dcard{position:relative;display:flex;flex-direction:column;min-height:240px;padding:22px 22px 24px;border:1px solid var(--night-line);border-radius:16px;color:#fff;text-decoration:none;overflow:hidden;isolation:isolate;transition:border-color .4s var(--ease)}
+.dcard::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--mg);clip-path:circle(0% at 0% 100%);transition:clip-path .7s var(--ease)}
+.dcard:hover::before,.dcard:focus-visible::before{clip-path:circle(150% at 0% 100%)}
+.dcard:hover,.dcard:focus-visible{border-color:var(--mg)}
+.dc-tag{align-self:flex-start;font-size:12px;font-weight:600;padding:5px 11px;border:1px solid var(--night-line);border-radius:999px;color:var(--night-mut);transition:color .4s,border-color .4s}
+.dcard b{display:block;margin-top:auto;padding-top:40px;font-size:20px;line-height:1.2;letter-spacing:-.01em}
+.dc-tx{display:block;margin-top:8px;font-size:15px;line-height:1.5;color:var(--night-mut);padding-right:40px;transition:color .4s}
+.dc-go{position:absolute;right:18px;bottom:20px;width:34px;height:34px;border-radius:50%;border:1px solid var(--night-line);display:grid;place-items:center;transition:transform .5s var(--ease),border-color .4s}
+.dc-go svg{width:16px;height:16px}
+.dcard:hover .dc-tag,.dcard:hover .dc-tx,.dcard:focus-visible .dc-tx{color:#FFE4EE;border-color:rgba(255,255,255,.45)}
+.dcard:hover .dc-go{transform:rotate(45deg);border-color:#fff}
+@media (prefers-reduced-motion:reduce){.r-bar,.r-rng,.r-val,.dcard::before{transition:none}}
+@media (max-width:1000px){.dcards{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){.dif-top{grid-template-columns:1fr}.dif-h{order:-1}}
+@media (max-width:700px){
+  .r-scale{grid-template-columns:1fr}
+  .r-scale>span{display:none}
+  .r-yrs span{font-size:10px;letter-spacing:.04em;padding-right:4px}
+  .r-row{grid-template-columns:1fr;gap:6px;padding:22px 0 10px}
+  .r-tr{height:70px}
+  .r-bar,.r-rng{top:auto;bottom:14px;margin-top:0}
+  .r-val{bottom:34px}
+  .r-val.new{top:auto;bottom:30px;margin-top:0}
+  .dcards{grid-template-columns:1fr}
+  .dcard{min-height:0}
 }
 
 /* ===== hero ===== */
@@ -568,8 +626,8 @@ footer .legal{margin-top:22px;font-size:12.5px;line-height:1.55;max-width:90ch;c
         <p class="ex-tag rv">Wise Up Executive<br>pra empresários e profissionais</p>
         <p class="rv" style="--dl:.08s">Você já estudou inglês e ainda trava numa reunião ou numa apresentação? No Executive a maior parte da aula é você falando, numa turma só de adultos, com temas como negociação, liderança e oratória.</p>
         <div class="cta rv" style="--dl:.14s">
-          <a class="btn w" href="#vaga" data-cta="executive">Quero minha vaga <span class="ar">→</span></a>
-          <a class="btn wo" href="#aulas" data-cta="executive_videos">Ver como é a aula</a>
+          <a class="lk" href="#vaga" data-cta="executive">Quero minha vaga <span class="ar">→</span></a>
+          <a class="lk lk-2" href="#aulas" data-cta="executive_videos">Ver como é a aula <span class="ar">→</span></a>
         </div>
       </div>
       <h2 class="ex-h rv">Fale inglês no trabalho em <em class="mark">18&nbsp;meses.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 50 4, 120 4, 197 11"/></svg></em></h2>
@@ -600,23 +658,28 @@ footer .legal{margin-top:22px;font-size:12.5px;line-height:1.55;max-width:90ch;c
   </div>
 </section>
 
-<!-- ===================== COMPARAÇÃO ===================== -->
-<section class="pad night glow" id="diferente">
+<!-- ===================== DOBRA 3: COMPARAÇÃO ===================== -->
+<section class="pad night dif" id="diferente">
   <div class="wrap">
-    <div class="head">
-      <p class="eyebrow rv">Por que demora tanto</p>
-      <h2 class="rv" style="margin-top:14px">No curso tradicional, você passa <em>anos na gramática</em> antes de conversar.</h2>
-      <p class="lead rv">A Wise Up inverte a ordem: você começa falando e aprende a gramática que precisa no caminho. Por isso o Executive tem 18 meses.</p>
-    </div>
-    <div class="race rv" id="race">
-      <div class="lane"><p class="nm">Curso tradicional<small>começa pela gramática, com prova todo semestre</small></p><div class="track"><div class="bar old" style="--w:100%">5 a 6 anos</div></div></div>
-      <div class="lane"><p class="nm">Wise Up Executive<small>começa pela conversa e não para nas férias</small></p><div class="track"><div class="bar new" style="--w:27%;--dl:.5s">18 meses</div></div></div>
-      <div class="ticks">
-        <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Sem pausa de férias</span>
-        <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Turma só de adultos</span>
-        <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Aula toda em inglês</span>
-        <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Projeto em vez de prova</span>
+    <div class="dif-top">
+      <div class="dif-side">
+        <p class="eyebrow rv">Por que demora tanto</p>
+        <p class="rv" style="--dl:.08s">A Wise Up inverte a ordem: você começa falando e aprende a gramática que precisa no caminho. Por isso o Executive tem 18 meses.</p>
       </div>
+      <h2 class="dif-h rv">No curso tradicional, você passa <em>anos na gramática</em> antes de conversar.</h2>
+    </div>
+
+    <div class="ruler" id="race" role="img" aria-label="Curso tradicional: 5 a 6 anos. Wise Up Executive: 18 meses.">
+      <div class="r-scale" aria-hidden="true"><span></span><div class="r-yrs"><span>Ano 1</span><span>Ano 2</span><span>Ano 3</span><span>Ano 4</span><span>Ano 5</span><span>Ano 6</span></div></div>
+      <div class="r-row"><p class="r-nm">Curso tradicional<small>começa pela gramática, com prova todo semestre</small></p><div class="r-tr"><i class="r-bar old"></i><i class="r-rng"></i><strong class="r-val" style="--x:100%">5 a 6 anos</strong></div></div>
+      <div class="r-row"><p class="r-nm">Wise Up Executive<small>começa pela conversa e não para nas férias</small></p><div class="r-tr"><i class="r-bar new"></i><strong class="r-val new" style="--x:25%">18 meses</strong></div></div>
+    </div>
+
+    <div class="dcards">
+      <a class="dcard rv" href="#metodo" style="--dl:0.00s" data-cta="dobra3_1"><span class="dc-tag">/Método</span><b>Sem pausa de férias</b><span class="dc-tx">O curso segue o ano todo, então você não perde o ritmo no meio do caminho.</span><span class="dc-go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14L14 6M7.5 6H14v6.5"/></svg></span></a>
+      <a class="dcard rv" href="#metodo" style="--dl:0.08s" data-cta="dobra3_2"><span class="dc-tag">/Método</span><b>Turma só de adultos</b><span class="dc-tx">Você conversa com gente da sua fase da vida, com a mesma rotina corrida.</span><span class="dc-go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14L14 6M7.5 6H14v6.5"/></svg></span></a>
+      <a class="dcard rv" href="#metodo" style="--dl:0.16s" data-cta="dobra3_3"><span class="dc-tag">/Método</span><b>Aula toda em inglês</b><span class="dc-tx">Desde a primeira aula, a conversa na sala acontece em inglês.</span><span class="dc-go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14L14 6M7.5 6H14v6.5"/></svg></span></a>
+      <a class="dcard rv" href="#metodo" style="--dl:0.24s" data-cta="dobra3_4"><span class="dc-tag">/Método</span><b>Projeto em vez de prova</b><span class="dc-tx">A cada 2 meses você apresenta um projeto em inglês, em vez de fazer prova.</span><span class="dc-go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14L14 6M7.5 6H14v6.5"/></svg></span></a>
     </div>
   </div>
 </section>
