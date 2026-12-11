@@ -628,6 +628,33 @@ footer .legal{margin-top:22px;font-size:12.5px;line-height:1.55;max-width:90ch;c
 .pop .btn{margin-top:24px}
 .pop .no{display:block;margin:16px auto 0;background:none;border:0;color:var(--night-mut);font:500 14px var(--ff);text-decoration:underline;cursor:pointer}
 .pop .no:hover{color:#fff}
+
+/* ===== unificação: seções de baixo no visual das dobras 1–3 ===== */
+:root{--shadow:0 0 0 1px var(--line);--r:16px;--r-lg:20px}
+h1,h2,h3{font-weight:700}
+main section h2{font-size:clamp(34px,4.6vw,72px);font-weight:600;text-transform:uppercase;letter-spacing:-.03em;line-height:1.02}
+.split h2,.local h2,.form-sec h2{font-size:clamp(32px,3.8vw,58px)}
+.head,.head.c{max-width:none;margin-inline:0;text-align:left;display:grid;grid-template-columns:4fr 8fr;column-gap:clamp(28px,5vw,80px);align-items:start}
+.head>.eyebrow{grid-column:1;grid-row:1}
+.head>h2{grid-column:2;grid-row:1/span 3;margin-top:0!important}
+.head>.lead,.head.c .lead{grid-column:1;grid-row:2;margin:20px 0 0;font-size:17px;line-height:1.6;max-width:40ch}
+.night .lead{color:var(--night-mut)}
+.head.c~.cta-row{justify-content:flex-start}
+@media (max-width:900px){.head,.head.c{grid-template-columns:1fr}.head>h2{grid-column:1;grid-row:1}.head>.eyebrow{grid-row:2;margin-top:22px}.head>.lead,.head.c .lead{grid-row:3}}
+/* sem brilhos de fundo */
+.glow::before,.skillbox::before,.offer::after,.pop .in::before{display:none}
+.offer{background:var(--mg)}
+.mapbox,.fm,.clock{box-shadow:none}
+.path::after{background:var(--mg)}
+/* números leves, como na dobra 2 */
+.prog .dur strong,.pt strong{font-weight:300;letter-spacing:-.045em}
+.prog .dur strong{font-size:64px}
+.pt strong{font-size:clamp(44px,5vw,72px)}
+/* cards de contorno */
+.prog,.sched{box-shadow:none;border:1px solid var(--line)}
+.prog.main{border-color:transparent}
+.kit div{background:transparent;border:1px solid var(--line)}
+.reel .k{background:rgba(11,11,13,.55);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 10px;font-weight:600}
 </style>
 </head>
 <body>
