@@ -383,23 +383,24 @@ header.solid .hd{box-shadow:0 0 0 1px rgba(11,11,13,.08),0 16px 36px -14px rgba(
 @media (max-width:860px){.steps{grid-template-columns:1fr}}
 
 /* horários */
-.sched{margin-top:18px;background:var(--white);border-radius:var(--r-lg);padding:clamp(24px,3.5vw,40px);box-shadow:var(--shadow)}
+.sched{margin-top:18px;background:var(--white);border-radius:var(--r-lg);padding:clamp(20px,3vw,32px);box-shadow:var(--shadow)}
 .sched-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px}
-.sched-h h3{font-size:clamp(22px,2.4vw,28px)}
+.sched-h h3{font-size:clamp(20px,2vw,24px)}
 .sched-h p{font-size:15px;color:var(--mut)}
-.opts-t{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
-.ot{border:1.5px solid var(--line);border-radius:18px;padding:20px;transition:border-color .25s,transform .3s var(--ease)}
-.ot:hover{border-color:var(--mg);transform:translateY(-3px)}
-.ot .lb{font:700 12px/1 var(--ff);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
-.week{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:14px}
-.week span{display:grid;place-items:center;height:38px;border-radius:10px;background:var(--soft);font-size:12.5px;font-weight:700;color:#A1A1AA;transition:background .4s,color .4s}
-.week span.on{background:var(--mg);color:#fff}
-.sched.rv:not(.in) .week span.on{background:var(--soft);color:#A1A1AA}
-.sched.in .ot:nth-child(2) .week span.on{transition-delay:.25s}
-.sched.in .ot:nth-child(3) .week span.on{transition-delay:.5s}
-.ot strong{display:block;font-size:19px;margin-top:16px;line-height:1.2}
-.ot p{font-size:14.5px;color:var(--mut);margin-top:4px}
-@media (max-width:860px){.opts-t{grid-template-columns:1fr}}
+.tt{margin-top:14px}
+.tt-r{display:grid;grid-template-columns:minmax(200px,1fr) 2fr;gap:20px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.tt-hd{border-top:0;padding:0 0 6px}
+.tt-n{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.tt-n b{font-size:16px;line-height:1.3}
+.tt-n span{font-size:14px;color:var(--mut)}
+.tt-c{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.tt-hd .tt-c span{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);text-align:center}
+.tt-r:not(.tt-hd) .tt-c span{height:10px;border-radius:999px;background:var(--soft-2);transition:background .5s var(--ease)}
+.tt-r .tt-c span.on{background:var(--mg)}
+.sched.rv:not(.in) .tt-c span.on{background:var(--soft-2)}
+.sched.in .tt-r:nth-child(3) .tt-c span.on{transition-delay:.2s}
+.sched.in .tt-r:nth-child(4) .tt-c span.on{transition-delay:.4s}
+@media (max-width:640px){.tt-r{grid-template-columns:1fr;gap:10px}.tt-hd .tt-n{display:none}}
 
 /* soft skills */
 .skillbox{margin-top:18px;background:var(--night);color:#fff;border-radius:var(--r-lg);padding:clamp(26px,4vw,48px);display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,4vw,56px);align-items:center;position:relative;overflow:hidden;isolation:isolate}
@@ -748,10 +749,11 @@ footer .legal{margin-top:22px;font-size:12.5px;line-height:1.55;max-width:90ch;c
 
     <div class="sched rv">
       <div class="sched-h"><h3>Escolha o horário que cabe na sua semana</h3><p>Turmas das 7h às 22h</p></div>
-      <div class="opts-t">
-        <div class="ot"><p class="lb">Opção 1</p><div class="week" aria-hidden="true"><span class="on">Seg</span><span>Ter</span><span class="on">Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span></div><strong>Segunda e quarta</strong><p>1h30 por aula, das 7h às 22h</p></div>
-        <div class="ot"><p class="lb">Opção 2</p><div class="week" aria-hidden="true"><span>Seg</span><span class="on">Ter</span><span>Qua</span><span class="on">Qui</span><span>Sex</span><span>Sáb</span></div><strong>Terça e quinta</strong><p>1h30 por aula, das 7h às 22h</p></div>
-        <div class="ot"><p class="lb">Opção 3</p><div class="week" aria-hidden="true"><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span class="on">Sáb</span></div><strong>Sábado</strong><p>3 horas de aula, de manhã ou à tarde</p></div>
+      <div class="tt" role="list">
+        <div class="tt-r tt-hd" aria-hidden="true"><p class="tt-n"></p><div class="tt-c"><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span></div></div>
+        <div class="tt-r"><p class="tt-n"><b>Segunda e quarta</b><span>1h30 por aula</span></p><div class="tt-c" aria-hidden="true"><span class="on"></span><span class=""></span><span class="on"></span><span class=""></span><span class=""></span><span class=""></span></div></div>
+        <div class="tt-r"><p class="tt-n"><b>Terça e quinta</b><span>1h30 por aula</span></p><div class="tt-c" aria-hidden="true"><span class=""></span><span class="on"></span><span class=""></span><span class="on"></span><span class=""></span><span class=""></span></div></div>
+        <div class="tt-r"><p class="tt-n"><b>Sábado</b><span>3h, de manhã ou à tarde</span></p><div class="tt-c" aria-hidden="true"><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class="on"></span></div></div>
       </div>
     </div>
 
