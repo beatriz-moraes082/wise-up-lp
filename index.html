@@ -131,7 +131,10 @@ header.solid .hd{box-shadow:0 0 0 1px rgba(11,11,13,.08),0 16px 36px -14px rgba(
 .lk-2{color:#FFD3E2}
 .ex-h{font-size:clamp(38px,5.4vw,84px);font-weight:600;text-transform:uppercase;letter-spacing:-.03em;line-height:1;color:#fff}
 .ex-h em{font-style:normal;color:#fff}
-.ex-h .mark path{stroke:#fff;opacity:.5}
+.ex-h .ln2{position:relative;display:inline-block;white-space:nowrap}
+.ex-h .ln2::after{content:"";position:absolute;left:0;right:0;bottom:-.04em;height:2px;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform 1.1s var(--ease) .5s}
+.ex-h.in .ln2::after{transform:scaleX(1)}
+@media (prefers-reduced-motion:reduce){.ex-h .ln2::after{transform:none;transition:none}}
 .ex-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:clamp(52px,6vw,88px);align-items:start}
 .ph{position:relative;margin:0;border-radius:14px;overflow:hidden;background:var(--mg-dark);isolation:isolate}
 .ph img,.ph video{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.4s var(--ease) var(--dl,0s)}
@@ -701,7 +704,7 @@ main section h2{font-size:clamp(34px,4.6vw,72px);font-weight:600;text-transform:
           <a class="lk lk-2" href="#aulas" data-cta="executive_videos">Ver como é a aula <span class="ar">→</span></a>
         </div>
       </div>
-      <h2 class="ex-h rv">Fale inglês no trabalho em <em class="mark">18&nbsp;meses.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 50 4, 120 4, 197 11"/></svg></em></h2>
+      <h2 class="ex-h rv">Fale inglês no trabalho em <em class="ln2">18&nbsp;meses</em>.</h2>
     </div>
 
     <div class="ex-grid" id="exgrid">
