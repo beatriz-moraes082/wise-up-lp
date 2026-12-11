@@ -585,7 +585,9 @@ fieldset{border:0;display:grid;gap:10px}
 .chk{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--mut);cursor:pointer;line-height:1.45}
 .chk input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--mg)}
 .chk.err{color:#B3261E}
-form .btn{justify-self:start;font-size:17px}
+form .btn{justify-self:stretch;font-size:17px;background:var(--mg);color:#fff!important;border-radius:999px;padding:18px 28px;transition:background .3s,transform .3s var(--ease)}
+form .btn::after{display:none}
+form .btn:hover{background:var(--mg-dark);transform:translateY(-1px)}
 form .btn[disabled]{opacity:.6;pointer-events:none}
 .okbox{display:none;text-align:center;padding:40px 10px}
 .okbox.show{display:block}
@@ -680,6 +682,21 @@ main section h2{font-size:clamp(34px,4.6vw,72px);font-weight:600;text-transform:
   background:conic-gradient(from var(--a),transparent 0 60%,rgba(224,69,127,.95) 74%,#fff 80%,var(--mg) 86%,transparent 96%);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:dspin 5s linear infinite}
 @media (prefers-reduced-motion:reduce){.sbar,.sbar::after{animation:none}}
+
+/* programas: os três cards com o gradiente animado do método */
+.prog{border-color:transparent;
+  background:radial-gradient(80% 70% at var(--gx) var(--gy),rgba(196,2,75,.14),rgba(224,69,127,.06) 45%,transparent 70%),var(--white);
+  box-shadow:inset 0 0 0 1px var(--line);animation:dglow 9s ease-in-out infinite alternate;animation-delay:calc(var(--i,0) * -3s)}
+.prog.main{background:radial-gradient(90% 70% at var(--gx) var(--gy),rgba(196,2,75,.5),rgba(224,69,127,.14) 45%,transparent 70%),linear-gradient(160deg,#17171B,#0F0F12);box-shadow:none}
+.prog::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;
+  background:conic-gradient(from var(--a),transparent 0 62%,rgba(224,69,127,.9) 75%,var(--mg) 82%,transparent 94%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  animation:dspin 6s linear infinite;animation-delay:calc(var(--i,0) * -2s)}
+.prog.main::after{background:conic-gradient(from var(--a),transparent 0 62%,rgba(224,69,127,.9) 75%,#fff 80%,var(--mg) 86%,transparent 96%)}
+.progs .prog:nth-child(2){--i:1}.progs .prog:nth-child(3){--i:2}
+.prog .dur strong{display:inline-block;transition:transform .5s var(--ease)}
+.prog:hover .dur strong{transform:scale(1.08);transform-origin:left bottom}
+@media (prefers-reduced-motion:reduce){.prog,.prog::after{animation:none}}
 </style>
 </head>
 <body>
@@ -1007,11 +1024,6 @@ main section h2{font-size:clamp(34px,4.6vw,72px);font-weight:600;text-transform:
         <li><span class="n">2</span><p><b>A gente te chama no WhatsApp</b><span>Pra marcar sua entrevista de avaliação</span></p></li>
         <li><span class="n">3</span><p><b>Você conhece a condição da turma inaugural</b><span>Valores e horários ficam pra conversa</span></p></li>
       </ol>
-      <div class="place rv">
-        <span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
-        <p><b>Av. João Davino, 708</b><span>Jatiúca, Maceió · abre em 14/01</span></p>
-        <a class="map" id="map-link" href="#" target="_blank" rel="noopener" hidden>Ver no mapa →</a>
-      </div>
     </div>
 
     <div class="fm rv" style="--dl:.1s">
@@ -1107,7 +1119,7 @@ var CONFIG = {
 var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 window.dataLayer = window.dataLayer || [];
 
-if (CONFIG.mapa){ var ml = document.getElementById('map-link'); ml.href = CONFIG.mapa; ml.hidden = false; }
+var ml = document.getElementById('map-link'); if (CONFIG.mapa && ml){ ml.href = CONFIG.mapa; ml.hidden = false; }
 
 /* ===== Vídeo do topo: respeita "reduzir movimento" ===== */
 var hv = document.getElementById('hero-v');
