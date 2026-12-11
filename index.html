@@ -587,7 +587,7 @@ footer .legal{margin-top:22px;font-size:12.5px;line-height:1.55;max-width:90ch;c
 .pop h3{font-size:24px;margin-top:12px}
 .pop p{color:var(--night-mut);margin-top:8px;font-size:15.5px}
 .pop .btn{margin-top:24px}
-.pop .no{display:inline-block;margin-top:14px;background:none;border:0;color:var(--night-mut);font:500 14px var(--ff);text-decoration:underline;cursor:pointer}
+.pop .no{display:block;margin:16px auto 0;background:none;border:0;color:var(--night-mut);font:500 14px var(--ff);text-decoration:underline;cursor:pointer}
 .pop .no:hover{color:#fff}
 </style>
 </head>
@@ -1117,9 +1117,9 @@ function tick(){
 }
 tick();
 
-/* ===== Pop-up: uma vez por visita, ao chegar no método ===== */
+/* ===== Pop-up: uma vez por visita, ao chegar na dobra 3 ===== */
 (function(){
-  var pop = document.getElementById('pop'), alvo = document.getElementById('metodo'), last;
+  var pop = document.getElementById('pop'), alvo = document.getElementById('diferente'), last;
   var visto = false; try { visto = sessionStorage.getItem('wu_pop') === '1'; } catch(e){}
   if (visto || Date.now() >= fim) return;
   function abrir(){
