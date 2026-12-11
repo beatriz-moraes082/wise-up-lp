@@ -1026,25 +1026,6 @@ main section h2{font-size:clamp(34px,4.6vw,72px);font-weight:600;text-transform:
   </div>
 </section>
 
-<!-- ===================== ONDE FICA ===================== -->
-<section class="pad night glow" id="local">
-  <div class="wrap local">
-    <div>
-      <p class="eyebrow rv">Onde fica</p>
-      <h2 class="rv" style="margin-top:14px">A primeira sede da Wise Up <em>em Maceió</em></h2>
-      <p class="lead rv">Na Av. João Davino, em Jatiúca. A escola inaugura em janeiro e a turma inaugural começa em 14 de janeiro.</p>
-      <div class="addr rv">
-        <span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
-        <p><b>Av. João Davino, 708</b><span>Jatiúca, Maceió · AL</span></p>
-      </div>
-      <a class="btn rv" id="maps-btn" href="https://www.google.com/maps/place/Wise+Up+Macei%C3%B3+-+Escola+de+ingl%C3%AAs/@-9.6427762,-35.7082315,827m/data=!3m2!1e3!4b1!4m6!3m5!1s0x701451292544aeb:0x12fc092fc1ee68b9!8m2!3d-9.6427815!4d-35.7056566!16s%2Fg%2F11p7f867f4" target="_blank" rel="noopener" data-cta="abrir_maps">Abrir no Google Maps <span class="ar">→</span></a>
-    </div>
-    <div class="mapbox rv sc">
-      <iframe src="https://maps.google.com/maps?q=-9.6427815,-35.7056566&amp;z=16&amp;hl=pt-BR&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa: Wise Up Maceió, Av. João Davino, 708, Jatiúca"></iframe>
-    </div>
-  </div>
-</section>
-
 <!-- ===================== FORM ===================== -->
 <section class="pad night glow" id="vaga">
   <div class="wrap form-sec">
@@ -1099,6 +1080,25 @@ main section h2{font-size:clamp(34px,4.6vw,72px);font-weight:600;text-transform:
         <p>A equipe da Wise Up Maceió vai te chamar no WhatsApp pra marcar a entrevista.</p>
         <a class="btn" id="ok-wa" href="#" target="_blank" rel="noopener" hidden>Falar agora no WhatsApp</a>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ONDE FICA ===================== -->
+<section class="pad night glow" id="local">
+  <div class="wrap local">
+    <div>
+      <p class="eyebrow rv">Onde fica</p>
+      <h2 class="rv" style="margin-top:14px">A primeira sede da Wise Up <em>em Maceió</em></h2>
+      <p class="lead rv">Na Av. João Davino, em Jatiúca. A escola inaugura em janeiro e a turma inaugural começa em 14 de janeiro.</p>
+      <div class="addr rv">
+        <span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+        <p><b>Av. João Davino, 708</b><span>Jatiúca, Maceió · AL</span></p>
+      </div>
+      <a class="btn rv" id="maps-btn" href="https://www.google.com/maps/place/Wise+Up+Macei%C3%B3+-+Escola+de+ingl%C3%AAs/@-9.6427762,-35.7082315,827m/data=!3m2!1e3!4b1!4m6!3m5!1s0x701451292544aeb:0x12fc092fc1ee68b9!8m2!3d-9.6427815!4d-35.7056566!16s%2Fg%2F11p7f867f4" target="_blank" rel="noopener" data-cta="abrir_maps">Abrir no Google Maps <span class="ar">→</span></a>
+    </div>
+    <div class="mapbox rv sc">
+      <iframe src="https://maps.google.com/maps?q=-9.6427815,-35.7056566&amp;z=16&amp;hl=pt-BR&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa: Wise Up Maceió, Av. João Davino, 708, Jatiúca"></iframe>
     </div>
   </div>
 </section>
@@ -1167,7 +1167,7 @@ function onScroll(){
   hdr.classList.toggle('hide', y > 500 && y > lastY + 2);
   if (y < lastY - 2) hdr.classList.remove('hide');
   var r = vaga.getBoundingClientRect();
-  sbar.classList.toggle('show', y > vh * .9 && !(r.top < vh * .95 && r.bottom > 0));
+  sbar.classList.toggle('show', y > vh * .9 && r.top >= vh * .95);
   lastY = y;
 }
 window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
