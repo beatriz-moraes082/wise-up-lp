@@ -49,13 +49,14 @@ h2 em,h1 em{font-style:normal;color:var(--mg)}
 .night .lead{color:var(--night-mut)}
 .glow::before{content:"";position:absolute;z-index:-1;inset:-25% -10% auto auto;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(196,2,75,.45),transparent 65%);filter:blur(30px)}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--mg);color:#fff;font:700 16px/1 var(--ff);text-decoration:none;border:0;border-radius:999px;padding:18px 28px;cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s,background .2s}
-.btn:hover{background:var(--mg-dark);transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(196,2,75,.6)}
-.btn:active{transform:translateY(0) scale(.98)}
-.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
-.btn.ghost:hover{background:var(--soft);box-shadow:inset 0 0 0 1.5px var(--ink-2)}
-.btn .ar{transition:transform .2s}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:none;color:var(--mg);font:600 16px/1 var(--ff);text-decoration:none;border:0;border-radius:0;padding:6px 0 9px;cursor:pointer;-webkit-appearance:none;appearance:none}
+.btn::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform-origin:right;transition:transform .5s var(--ease)}
+.btn:hover::after{transform:scaleX(0)}
+.btn .ar{transition:transform .4s var(--ease)}
 .btn:hover .ar{transform:translateX(4px)}
+.btn.ghost{color:var(--ink)}
+.night .btn,.sbar .btn,.pop .btn,.exsec .btn{color:#fff}
+.fm .btn,.clock .btn{color:var(--mg)}
 :focus-visible{outline:3px solid var(--mg-2);outline-offset:3px}
 
 .rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease) var(--dl,0s),transform .8s var(--ease) var(--dl,0s)}
@@ -77,9 +78,9 @@ header.solid .hd{box-shadow:0 0 0 1px rgba(11,11,13,.08),0 16px 36px -14px rgba(
 .hd nav{display:flex;gap:28px;font-size:15px;font-weight:500}
 .hd nav a{text-decoration:none;color:var(--ink-2)}
 .hd nav a:hover{color:var(--mg)}
-.hd .btn{padding:12px 20px;font-size:15px;white-space:nowrap}
+.hd .btn{margin-right:16px;font-size:15px;white-space:nowrap}
 @media (max-width:900px){.hd nav{display:none}}
-@media (max-width:480px){.hd{height:56px;padding-left:16px}.logo img{height:19px}.logo small{display:none}.hd .btn{padding:11px 16px;font-size:14px}}
+@media (max-width:480px){.hd{height:56px;padding-left:16px}.logo img{height:19px}.logo small{display:none}.hd .btn{margin-right:10px;font-size:14px}}
 
 /* ===== dobra 1: o nome grande ===== */
 .intro{position:relative;min-height:100svh;display:flex;flex-direction:column;padding:104px 0 32px;background:var(--soft);overflow:hidden;isolation:isolate}
@@ -87,7 +88,7 @@ header.solid .hd{box-shadow:0 0 0 1px rgba(11,11,13,.08),0 16px 36px -14px rgba(
 .intro-top{display:flex;flex-wrap:wrap;justify-content:center;text-align:center;gap:10px 24px;font-size:14px;font-weight:600;color:var(--ink-2);opacity:0;animation:fade .8s var(--ease) 1.1s forwards}
 .intro-top span{display:inline-flex;align-items:center;gap:10px}
 .intro-top i{width:8px;height:8px;border-radius:50%;background:var(--mg);box-shadow:0 0 0 4px var(--mg-tint);animation:pulse 2s infinite}
-.giant{margin:auto 0 0;padding-top:40px;font-weight:900;text-transform:uppercase;letter-spacing:-.055em;line-height:.88;font-size:min(10.2cqi,14.5svh);color:var(--ink)}
+.giant{margin:clamp(20px,2.6vw,40px) 0 0;padding-top:0;font-weight:900;text-transform:uppercase;letter-spacing:-.055em;line-height:.88;font-size:min(10.2cqi,14.5svh);color:var(--ink)}
 .giant .ln{display:flex;align-items:center;gap:.16em;overflow:hidden;padding:.16em 0 .05em;margin-top:-.14em;will-change:transform}
 .giant .ln:first-child{margin-top:0}
 .giant .t{display:block;white-space:nowrap;transform:translateY(110%);animation:rise 1.1s var(--ease) var(--dl,0s) forwards}
@@ -99,7 +100,7 @@ header.solid .hd{box-shadow:0 0 0 1px rgba(11,11,13,.08),0 16px 36px -14px rgba(
 @keyframes rise{to{transform:none}}
 @keyframes chip{to{width:1.7em}}
 @keyframes fade{to{opacity:1}}
-.intro-bot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 32px;margin-top:40px;opacity:0;animation:fade .8s var(--ease) 1.2s forwards}
+.intro-bot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 32px;margin-top:auto;padding-top:40px;opacity:0;animation:fade .8s var(--ease) 1.2s forwards}
 .intro-bot p{max-width:44ch;color:var(--ink-2);font-size:17px;line-height:1.5}
 .intro-bot p b{color:var(--mg)}
 .intro-bot .cta{display:flex;flex-wrap:wrap;gap:10px}
@@ -113,7 +114,6 @@ header.solid .hd{box-shadow:0 0 0 1px rgba(11,11,13,.08),0 16px 36px -14px rgba(
   .giant .r{justify-content:flex-start}
   .giant .r2{justify-content:flex-end}
   .chip{display:none}
-  .intro-bot .cta,.intro-bot .btn{width:100%}
 }
 
 /* ===== dobra 2: Executive (bloco magenta) ===== */
@@ -128,10 +128,6 @@ header.solid .hd{box-shadow:0 0 0 1px rgba(11,11,13,.08),0 16px 36px -14px rgba(
 .lk .ar{transition:transform .4s var(--ease)}
 .lk:hover .ar{transform:translateX(4px)}
 .lk-2{color:#FFD3E2}
-.btn.w{background:#fff;color:var(--mg)}
-.btn.w:hover{background:#FFE4EE;color:var(--mg-dark);box-shadow:0 14px 30px -12px rgba(0,0,0,.35)}
-.btn.wo{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
-.btn.wo:hover{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1.5px #fff}
 .ex-h{font-size:clamp(38px,5.4vw,84px);font-weight:600;text-transform:uppercase;letter-spacing:-.03em;line-height:1;color:#fff}
 .ex-h em{font-style:normal;color:#fff}
 .ex-h .mark path{stroke:#fff;opacity:.5}
@@ -271,19 +267,17 @@ header.solid .hd{box-shadow:0 0 0 1px rgba(11,11,13,.08),0 16px 36px -14px rgba(
 .exec+.hl{margin-top:10px}
 .hero .exec{margin-top:0}
 
-/* ===== faixa de inauguração ===== */
-.inaug{background:var(--white);color:var(--ink)}
-.inaug-in{display:flex;align-items:center;gap:18px;padding:22px 0}
-.ib-pin{flex:none;width:48px;height:48px;border-radius:14px;background:var(--mg-tint);color:var(--mg);display:grid;place-items:center}
-.ib-pin svg{width:24px;height:24px}
-.inaug b{display:block;font-size:clamp(17px,1.8vw,21px);line-height:1.25;letter-spacing:-.01em}
-.inaug p span{display:block;font-size:15px;color:var(--mut);margin-top:2px}
-.ib-go{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:8px;background:var(--mg);color:#fff;font-weight:700;font-size:15px;text-decoration:none;border-radius:999px;padding:13px 20px;transition:transform .2s var(--ease)}
-.ib-go:hover{transform:translateY(-2px)}
-.ib-go:hover .ar{transform:translateX(3px)}
-.ib-go .ar{transition:transform .2s}
-@media (max-width:700px){.inaug-in{flex-wrap:wrap}.ib-go{margin-left:66px}}
-@media (max-width:420px){.ib-pin{width:40px;height:40px}.ib-go{margin-left:0;width:100%;justify-content:center}}
+/* ===== faixa de inauguração (letreiro) ===== */
+.inaug{background:var(--white);color:var(--ink);border-bottom:1px solid var(--line);overflow:hidden}
+.tick{display:block;color:inherit;text-decoration:none;padding:13px 0}
+.tk-tr{display:flex;width:max-content;animation:tick 38s linear infinite}
+.tick:hover .tk-tr{animation-play-state:paused}
+.tk-g{display:flex;align-items:center;flex:none}
+.tk-g>span{font-size:14px;font-weight:500;letter-spacing:.01em;white-space:nowrap;color:var(--ink-2)}
+.tk-g>span.u{color:var(--mg);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.tk-g>i{width:5px;height:5px;border-radius:50%;background:var(--mg);margin:0 22px;flex:none}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.tk-tr{animation:none}}
 
 /* ===== onde fica (escura) ===== */
 .local{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,5vw,72px);align-items:center}
@@ -496,7 +490,7 @@ header.solid .hd{box-shadow:0 0 0 1px rgba(11,11,13,.08),0 16px 36px -14px rgba(
 .cd div{background:var(--soft);border-radius:14px;padding:16px 4px 12px;text-align:center}
 .cd strong{display:block;font:800 clamp(28px,3vw,38px)/1 var(--ff);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .cd span{display:block;font-size:11px;color:var(--mut);margin-top:6px;text-transform:uppercase;letter-spacing:.1em}
-.clock .btn{width:100%;margin-top:18px}
+.clock .btn{margin-top:18px}
 .clock .sub{font-size:13px;color:var(--mut);margin-top:12px;text-align:center}
 
 /* ===== form (escura) ===== */
@@ -537,14 +531,14 @@ fieldset{border:0;display:grid;gap:10px}
 .chk{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--mut);cursor:pointer;line-height:1.45}
 .chk input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--mg)}
 .chk.err{color:#B3261E}
-form .btn{width:100%;padding:20px}
+form .btn{justify-self:start;font-size:17px}
 form .btn[disabled]{opacity:.6;pointer-events:none}
 .okbox{display:none;text-align:center;padding:40px 10px}
 .okbox.show{display:block}
 .okbox svg{width:64px;height:64px;margin:0 auto}
 .okbox h3{margin-top:20px}
 .okbox p{color:var(--mut);margin-top:10px}
-.okbox .btn{margin-top:24px;background:#25D366}
+.okbox .btn{margin-top:24px;color:#128C4A}
 
 /* ===== footer ===== */
 footer{background:var(--night);color:var(--night-mut);border-top:1px solid var(--night-line);padding:44px 0 120px;font-size:14px}
@@ -559,8 +553,8 @@ footer .legal{margin-top:22px;font-size:12.5px;line-height:1.55;max-width:90ch;c
 .sbar.show{transform:none}
 .sbar p{font-size:14.5px;color:#D4D4D8}
 .sbar p b{color:var(--mg-2)}
-.sbar .btn{padding:13px 20px;font-size:15px}
-@media (max-width:560px){.sbar{padding:8px}.sbar p{display:none}.sbar .btn{width:100%}}
+.sbar .btn{margin-right:14px;font-size:15px}
+@media (max-width:560px){.sbar{padding:8px}.sbar p{display:none}.sbar .btn{margin:6px auto}}
 
 /* ===== modal de vídeo + pop-up ===== */
 .ovl{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:20px;background:rgba(11,11,13,.72);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
@@ -580,7 +574,7 @@ footer .legal{margin-top:22px;font-size:12.5px;line-height:1.55;max-width:90ch;c
 .pop .pct small{color:var(--mg-2)}
 .pop h3{font-size:24px;margin-top:12px}
 .pop p{color:var(--night-mut);margin-top:8px;font-size:15.5px}
-.pop .btn{margin-top:24px;width:100%}
+.pop .btn{margin-top:24px}
 .pop .no{display:inline-block;margin-top:14px;background:none;border:0;color:var(--night-mut);font:500 14px var(--ff);text-decoration:underline;cursor:pointer}
 .pop .no:hover{color:#fff}
 </style>
@@ -651,11 +645,7 @@ footer .legal{margin-top:22px;font-size:12.5px;line-height:1.55;max-width:90ch;c
 
 <!-- ===================== INAUGURAÇÃO ===================== -->
 <section class="inaug" aria-label="Inauguração da sede em Maceió">
-  <div class="wrap inaug-in">
-    <span class="ib-pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
-    <p><b>Inauguração da primeira sede presencial da Wise Up em Maceió</b><span>Av. João Davino, 708 · Jatiúca · aulas a partir de 14 de janeiro</span></p>
-    <a class="ib-go" href="#local" data-cta="faixa_mapa">Ver no mapa <span class="ar">→</span></a>
-  </div>
+  <a class="tick" href="#local" data-cta="faixa_mapa"><span class="tk-tr"><span class="tk-g"><span>Inauguração da primeira sede presencial em Maceió</span><i aria-hidden="true"></i><span>Av. João Davino, 708 · Jatiúca</span><i aria-hidden="true"></i><span>Aulas a partir de 14 de janeiro</span><i aria-hidden="true"></i><span class="u">Ver no mapa →</span><i aria-hidden="true"></i></span><span class="tk-g" aria-hidden="true"><span>Inauguração da primeira sede presencial em Maceió</span><i aria-hidden="true"></i><span>Av. João Davino, 708 · Jatiúca</span><i aria-hidden="true"></i><span>Aulas a partir de 14 de janeiro</span><i aria-hidden="true"></i><span class="u">Ver no mapa →</span><i aria-hidden="true"></i></span></span></a>
 </section>
 
 <!-- ===================== DOBRA 3: COMPARAÇÃO ===================== -->
