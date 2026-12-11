@@ -30,7 +30,7 @@ img,svg,video{display:block;max-width:100%}
 a{color:inherit}
 b,strong{font-weight:700}
 .wrap{width:min(var(--wrap),100% - 40px);margin-inline:auto}
-.pad{padding:clamp(76px,9vw,128px) 0}
+.pad{padding:clamp(56px,6vw,88px) 0}
 h1,h2,h3{line-height:1.04;letter-spacing:-.03em;font-weight:800;text-wrap:balance}
 h2{font-size:clamp(32px,4.4vw,54px)}
 h2 em,h1 em{font-style:normal;color:var(--mg)}
@@ -102,7 +102,7 @@ header.solid .hd{box-shadow:0 0 0 1px rgba(11,11,13,.08),0 16px 36px -14px rgba(
 @keyframes chip{to{width:1.7em}}
 @keyframes fade{to{opacity:1}}
 .intro-bot{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;margin-top:auto;padding-top:40px;opacity:0;animation:fade .8s var(--ease) 1.2s forwards}
-.intro-bot p{max-width:44ch;color:var(--ink-2);font-size:17px;line-height:1.5}
+.intro-bot p{max-width:62ch;color:var(--ink-2);font-size:17px;line-height:1.5}
 .intro-bot p b{color:var(--mg)}
 .intro-bot .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 @media (prefers-reduced-motion:reduce){.giant .t{transform:none;animation:none}.chip{width:1.7em;animation:none}.intro-top,.intro-bot,.giant small{opacity:1;animation:none}}
@@ -118,7 +118,7 @@ header.solid .hd{box-shadow:0 0 0 1px rgba(11,11,13,.08),0 16px 36px -14px rgba(
 }
 
 /* ===== dobra 2: Executive (bloco magenta) ===== */
-.exsec{background:var(--mg);color:#fff;padding:clamp(80px,9vw,128px) 0 clamp(72px,8vw,112px);overflow:hidden}
+.exsec{background:var(--mg);color:#fff;padding:clamp(56px,6vw,88px) 0;overflow:hidden}
 .ex-top{display:grid;grid-template-columns:4fr 8fr;gap:clamp(28px,5vw,80px);align-items:start}
 .ex-tag{font:600 13px/1.5 var(--ff);letter-spacing:.14em;text-transform:uppercase;color:#FFD3E2}
 .ex-side>p:not(.ex-tag){color:#FFE4EE;font-size:17px;line-height:1.6;margin-top:20px;max-width:40ch}
@@ -383,17 +383,17 @@ header.solid .hd{box-shadow:0 0 0 1px rgba(11,11,13,.08),0 16px 36px -14px rgba(
 /* método: pastas empilhadas */
 .mt{background:var(--soft)}
 .mt .lead{color:var(--ink-2)}
-.stk-lb{display:block;margin-top:88px;color:var(--mut)}
+.stk-lb{display:block;margin-top:clamp(56px,6vw,80px);color:var(--mut)}
 .stk{list-style:none;margin:18px 0 0;padding:0}
-.fold{container-type:inline-size;position:sticky;top:calc(92px + var(--i) * 58px);margin-top:28px;border-radius:0 26px 26px 26px;color:#fff;min-height:clamp(260px,32vw,380px);display:flex;box-shadow:0 -18px 40px -24px rgba(11,11,13,.35)}
-.fold:first-child{margin-top:46px}
+.fold{container-type:inline-size;position:sticky;top:calc(92px + var(--i) * 58px);margin-top:28px;border-radius:0 26px 26px 26px;color:#fff;min-height:clamp(220px,24vw,300px);display:flex;box-shadow:0 -18px 40px -24px rgba(11,11,13,.35)}
+.fold:first-child{margin-top:72px}
 .f1{background:var(--night);--tab:var(--night)}
 .f2{background:var(--mg);--tab:var(--mg);margin-left:clamp(0px,4vw,56px)}
 .f3{background:#5C0124;--tab:#5C0124;margin-left:clamp(0px,8vw,112px)}
 .f-tab{position:absolute;left:0;bottom:100%;margin-bottom:-1px;background:var(--tab);color:rgba(255,255,255,.82);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:13px 26px 10px;border-radius:16px 16px 0 0;white-space:nowrap}
 .f-tab::after{content:"";position:absolute;left:100%;bottom:0;width:18px;height:18px;background:radial-gradient(circle at 100% 0,transparent 17.5px,var(--tab) 18px)}
-.f-in{flex:1;display:grid;grid-template-columns:1fr minmax(220px,320px);grid-template-areas:'no d' 'w w';gap:24px 32px;align-content:space-between;padding:clamp(26px,4vw,48px);min-width:0}
-.f-no{grid-area:no;font-size:14px;font-weight:600;color:rgba(255,255,255,.6);align-self:start;padding-top:6px}
+.f-in{flex:1;display:grid;grid-template-columns:1fr minmax(220px,320px);grid-template-areas:'. d' 'w w';gap:20px 32px;align-content:space-between;padding:clamp(26px,4vw,48px);min-width:0}
+.f-no{display:none;font-size:14px;font-weight:600;color:rgba(255,255,255,.6);align-self:start;padding-top:6px}
 .f-w{grid-area:w;font-size:min(14cqi,190px);white-space:nowrap;font-weight:600;text-transform:uppercase;letter-spacing:-.05em;line-height:.84;margin:0;align-self:end;transform:translateY(24px);opacity:0;transition:transform 1s var(--ease),opacity 1s var(--ease)}
 .fold.in .f-w{transform:none;opacity:1}
 .f-d{grid-area:d;font-size:15px;line-height:1.55;color:rgba(255,255,255,.78);align-self:end}
@@ -657,6 +657,20 @@ main section h2{font-size:clamp(34px,4.6vw,72px);font-weight:600;text-transform:
 .prog.main{border-color:transparent}
 .kit div{background:transparent;border:1px solid var(--line)}
 .reel .k{background:rgba(11,11,13,.55);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 10px;font-weight:600}
+
+/* soft skills com o mesmo gradiente animado dos cards da dobra 3 */
+.sk div{position:relative;isolation:isolate;overflow:hidden;border:1px solid transparent;
+  background:radial-gradient(90% 120% at var(--gx) var(--gy),rgba(196,2,75,.42),rgba(224,69,127,.12) 45%,transparent 70%),linear-gradient(160deg,#17171B,#0F0F12);
+  box-shadow:inset 0 0 0 1px var(--night-line);animation:dglow 9s ease-in-out infinite alternate;animation-delay:calc(var(--i,0) * -1.8s)}
+.sk div::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:conic-gradient(from var(--a),transparent 0 62%,rgba(224,69,127,.9) 75%,#fff 80%,var(--mg) 86%,transparent 96%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  animation:dspin 7s linear infinite;animation-delay:calc(var(--i,0) * -1.4s)}
+.sk div:nth-child(2){--i:1}.sk div:nth-child(3){--i:2}.sk div:nth-child(4){--i:3}.sk div:nth-child(5){--i:4}
+.sk div:last-child{background:radial-gradient(90% 160% at var(--gx) var(--gy),rgba(224,69,127,.75),rgba(196,2,75,.35) 50%,transparent 80%),linear-gradient(160deg,#1C1014,#0F0F12);border-color:transparent}
+.sk div:last-child svg{color:var(--mg-2)}
+.sk div:hover{border-color:transparent}
+@media (prefers-reduced-motion:reduce){.sk div,.sk div::after{animation:none}}
 </style>
 </head>
 <body>
